@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(go2_nav_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config urdf worlds maps DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/gt_odom.py scripts/record_video.py scripts/go_to_goal.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

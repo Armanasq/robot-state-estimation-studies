@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!-- Upstream Go2 (CHAMP) + sensors needed for navigation and the demo video. Upstream files are untouched. -->
+<robot name="go2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find go2_description)/xacro/robot.xacro"/>
+
+  <xacro:macro name="tiny_link" params="name">
+    <link name="${name}">
+      <inertial><mass value="1e-5"/><origin xyz="0 0 0"/><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/></inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- 2D lidar on top of the trunk (trunk top is 0.057 m above base_link). Range kept short (4 m): gait pitch of a few
+       degrees would otherwise make the ray hit the floor and create phantom obstacles. -->
+  <xacro:tiny_link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0 0 0.10" rpy="0 0 0"/></joint>
+  <link name="lidar_visual"><visual><geometry><cylinder radius="0.03" length="0.04"/></geometry>
+    <material name="lidar_mat"><color rgba="0.1 0.1 0.1 1"/></material></visual>
+    <inertial><mass value="1e-5"/><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/></inertial></link>
+  <joint name="lidar_visual_joint" type="fixed"><parent link="lidar_link"/><child link="lidar_visual"/><origin xyz="0 0 0"/></joint>
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="ray">
+      <always_on>true</always_on><visualize>false</visualize><update_rate>10</update_rate>
+      <ray>
+        <scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+        <range><min>0.15</min><max>4.0</max><resolution>0.01</resolution></range>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise>
+      </ray>
+      <plugin name="lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
+        <ros><remapping>~/out:=scan</remapping></ros>
+        <output_type>sensor_msgs/LaserScan</output_type><frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- third-person chase camera (for the demo video only; not used by navigation) -->
+  <xacro:tiny_link name="chase_cam"/>
+  <joint name="chase_cam_joint" type="fixed"><parent link="base_link"/><child link="chase_cam"/><origin xyz="-0.9 0 0.6" rpy="0 0.5 0"/></joint>
+  <gazebo reference="chase_cam">
+    <sensor name="chase_sensor" type="camera">
+      <always_on>true</always_on><update_rate>15</update_rate>
+      <camera><horizontal_fov>1.3</horizontal_fov><image><width>1280</width><height>720</height><format>R8G8B8</format></image><clip><near>0.05</near><far>40</far></clip></camera>
+      <plugin name="chase_plugin" filename="libgazebo_ros_camera.so"><ros><namespace>chase</namespace></ros><camera_name>cam</camera_name><frame_name>chase_cam</frame_name></plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- ground-truth base_link pose, 50 Hz, no noise, odom-frame = world shifted so the robot starts at the origin
+       (xyz_offset is overridden by the launch file through the xacro arg below). -->
+  <xacro:arg name="start_x" default="0"/><xacro:arg name="start_y" default="0"/>
+  <xacro:property name="sx" value="$(arg start_x)"/><xacro:property name="sy" value="$(arg start_y)"/>
+  <gazebo>
+    <plugin name="p3d_gt" filename="libgazebo_ros_p3d.so">
+      <ros><remapping>odom:=odom_gt</remapping></ros>
+      <body_name>base_link</body_name><frame_name>world</frame_name><update_rate>50.0</update_rate>
+      <xyz_offset>${-sx} ${-sy} 0</xyz_offset><rpy_offset>0 0 0</rpy_offset><gaussian_noise>0.0</gaussian_noise>
+    </plugin>
+  </gazebo>
+</robot>

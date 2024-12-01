@@ -1,0 +1,15 @@
+[INFO] [1795799655.639973575] [basic_navigator]: Nav2 is ready for use!
+[INFO] [1795799655.640786995] [basic_navigator]: goal -> (4.00, 3.00, yaw 0.65)
+[INFO] [1795799655.641787107] [basic_navigator]: Navigating to goal: 4.0 3.0...
+[INFO] [1795799655.744258173] [basic_navigator]: distance remaining 11.73 m, recoveries 0
+[INFO] [1795799660.777251874] [basic_navigator]: distance remaining 11.50 m, recoveries 0
+[INFO] [1795799665.804729093] [basic_navigator]: distance remaining 10.41 m, recoveries 0
+[INFO] [1795799670.833581587] [basic_navigator]: distance remaining 9.21 m, recoveries 0
+[INFO] [1795799675.865296349] [basic_navigator]: distance remaining 7.69 m, recoveries 0
+[INFO] [1795799680.890995833] [basic_navigator]: distance remaining 6.78 m, recoveries 0
+[INFO] [1795799685.915850961] [basic_navigator]: distance remaining 5.27 m, recoveries 0
+[INFO] [1795799690.951517167] [basic_navigator]: distance remaining 4.13 m, recoveries 0
+[INFO] [1795799695.975101496] [basic_navigator]: distance remaining 3.05 m, recoveries 0
+[INFO] [1795799700.998312819] [basic_navigator]: distance remaining 1.90 m, recoveries 0
+[INFO] [1795799706.036086380] [basic_navigator]: distance remaining 0.60 m, recoveries 0
+RESULT SUCCEEDED  sim_time 54.5 s  ground-truth final error 0.30 m  final pos (3.76, 2.82)

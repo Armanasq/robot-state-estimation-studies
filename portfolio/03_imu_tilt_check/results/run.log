@@ -1,0 +1,136 @@
+0052 {'cf': (0.016, 1.782), 'gyro_only': (0.05, 0.018), 'accel_only': (0.113, 2.649)} {'median': 0.10006599999999999, 'max': 0.11015200000000003}
+0009 {'cf': (1.452, 4.594), 'gyro_only': (0.14, 0.225), 'accel_only': (2.772, 5.288)} {'median': 0.1000425000000007, 'max': 0.11029999999999962}
+
+0052 ORB-SLAM3 stereo             N=68 rpe_med=0.050 dist_med=0.93 tilt_err_med=0.161 S_med=1.942
+   tau2/S_abs             pos= 34 br=0.50 AUC=0.564 [0.499,0.758] rho=+0.020 [-0.093,+0.472] null=0.500 p=0.241
+   tau2/S_delta           pos= 34 br=0.50 AUC=0.598 [0.348,0.798] rho=+0.178 [-0.288,+0.560] null=0.528 p=0.172
+   tau2/oracle_O_abs      pos= 34 br=0.50 AUC=0.583 [0.339,0.680] rho=+0.151 [-0.240,+0.335] null=0.494 p=0.138
+   tau5/S_abs             pos= 23 br=0.34 AUC=0.595 [0.450,0.886] rho=+0.020 [-0.093,+0.472] null=0.443 p=0.310
+   tau5/S_delta           pos= 23 br=0.34 AUC=0.562 [0.312,0.743] rho=+0.178 [-0.288,+0.560] null=0.536 p=0.345
+   tau5/oracle_O_abs      pos= 23 br=0.34 AUC=0.738 [0.380,0.910] rho=+0.151 [-0.240,+0.335] null=0.371 p=0.000
+   tau10/S_abs            pos= 19 br=0.28 AUC=0.534 [0.346,1.000] rho=+0.020 [-0.093,+0.472] null=0.493 p=0.414
+   tau10/S_delta          pos= 19 br=0.28 AUC=0.510 [0.230,0.672] rho=+0.178 [-0.288,+0.560] null=0.530 p=0.690
+   tau10/oracle_O_abs     pos= 19 br=0.28 AUC=0.719 [0.328,0.870] rho=+0.151 [-0.240,+0.335] null=0.306 p=0.000
+
+0052 Stereo VO                    N=68 rpe_med=0.075 dist_med=0.93 tilt_err_med=0.672 S_med=1.816
+   tau2/S_abs             pos= 49 br=0.72 AUC=0.460 [0.241,0.708] rho=+0.017 [-0.484,+0.518] null=0.604 p=0.621
+   tau2/S_delta           pos= 49 br=0.72 AUC=0.459 [0.146,0.908] rho=+0.177 [-0.609,+0.691] null=0.474 p=0.621
+   tau2/oracle_O_abs      pos= 49 br=0.72 AUC=0.796 [0.422,0.984] rho=+0.727 [-0.142,+0.955] null=0.303 p=0.000
+   tau5/S_abs             pos= 34 br=0.50 AUC=0.618 [0.257,0.885] rho=+0.017 [-0.484,+0.518] null=0.403 p=0.276
+   tau5/S_delta           pos= 34 br=0.50 AUC=0.560 [0.119,0.859] rho=+0.177 [-0.609,+0.691] null=0.534 p=0.379
+   tau5/oracle_O_abs      pos= 34 br=0.50 AUC=0.992 [0.915,1.000] rho=+0.727 [-0.142,+0.955] null=0.199 p=0.000
+   tau10/S_abs            pos= 31 br=0.46 AUC=0.597 [0.266,0.957] rho=+0.017 [-0.484,+0.518] null=0.451 p=0.379
+   tau10/S_delta          pos= 31 br=0.46 AUC=0.603 [0.093,0.846] rho=+0.177 [-0.609,+0.691] null=0.527 p=0.000
+   tau10/oracle_O_abs     pos= 31 br=0.46 AUC=1.000 [1.000,1.000] rho=+0.727 [-0.142,+0.955] null=0.214 p=0.000
+
+0052 KISS-ICP                     N=68 rpe_med=0.083 dist_med=0.93 tilt_err_med=0.199 S_med=2.098
+   tau2/S_abs             pos= 57 br=0.84 AUC=0.322 [0.211,0.656] rho=-0.315 [-0.447,+0.260] null=0.628 p=1.000
+   tau2/S_delta           pos= 57 br=0.84 AUC=0.480 [0.346,0.749] rho=+0.116 [-0.221,+0.623] null=0.442 p=0.414
+   tau2/oracle_O_abs      pos= 57 br=0.84 AUC=0.352 [0.207,0.633] rho=-0.276 [-0.605,+0.200] null=0.713 p=1.000
+   tau5/S_abs             pos= 45 br=0.66 AUC=0.637 [0.356,0.889] rho=-0.315 [-0.447,+0.260] null=0.420 p=0.000
+   tau5/S_delta           pos= 45 br=0.66 AUC=0.519 [0.338,0.665] rho=+0.116 [-0.221,+0.623] null=0.531 p=0.517
+   tau5/oracle_O_abs      pos= 45 br=0.66 AUC=0.693 [0.367,0.845] rho=-0.276 [-0.605,+0.200] null=0.481 p=0.000
+   tau10/S_abs            pos= 20 br=0.29 AUC=0.467 [0.278,0.909] rho=-0.315 [-0.447,+0.260] null=0.573 p=0.724
+   tau10/S_delta          pos= 20 br=0.29 AUC=0.600 [0.362,0.742] rho=+0.116 [-0.221,+0.623] null=0.546 p=0.448
+   tau10/oracle_O_abs     pos= 20 br=0.29 AUC=0.798 [0.489,0.891] rho=-0.276 [-0.605,+0.200] null=0.326 p=0.000
+
+0052 ICP scan2scan                N=68 rpe_med=0.347 dist_med=0.93 tilt_err_med=0.503 S_med=1.378
+   tau2/S_abs             pos= 65 br=0.96 AUC=0.128 [nan,nan] rho=-0.244 [+nan,+nan] null=nan p=nan
+   tau2/S_delta           pos= 65 br=0.96 AUC=0.692 [nan,nan] rho=-0.215 [+nan,+nan] null=nan p=nan
+   tau2/oracle_O_abs      pos= 65 br=0.96 AUC=0.313 [nan,nan] rho=-0.892 [+nan,+nan] null=nan p=nan
+   tau5/S_abs             pos= 65 br=0.96 AUC=0.128 [nan,nan] rho=-0.244 [+nan,+nan] null=nan p=nan
+   tau5/S_delta           pos= 65 br=0.96 AUC=0.692 [nan,nan] rho=-0.215 [+nan,+nan] null=nan p=nan
+   tau5/oracle_O_abs      pos= 65 br=0.96 AUC=0.313 [nan,nan] rho=-0.892 [+nan,+nan] null=nan p=nan
+   tau10/S_abs            pos= 65 br=0.96 AUC=0.128 [nan,nan] rho=-0.244 [+nan,+nan] null=nan p=nan
+   tau10/S_delta          pos= 65 br=0.96 AUC=0.692 [nan,nan] rho=-0.215 [+nan,+nan] null=nan p=nan
+   tau10/oracle_O_abs     pos= 65 br=0.96 AUC=0.313 [nan,nan] rho=-0.892 [+nan,+nan] null=nan p=nan
+
+0052 ICP scan2submap              N=68 rpe_med=0.113 dist_med=0.93 tilt_err_med=0.142 S_med=1.750
+   tau2/S_abs             pos= 54 br=0.79 AUC=0.214 [0.043,0.925] rho=-0.338 [-0.609,+0.273] null=0.675 p=1.000
+   tau2/S_delta           pos= 54 br=0.79 AUC=0.628 [0.352,0.851] rho=+0.056 [-0.351,+0.522] null=0.462 p=0.345
+   tau2/oracle_O_abs      pos= 54 br=0.79 AUC=0.319 [0.002,0.970] rho=-0.395 [-0.828,+0.203] null=0.758 p=1.000
+   tau5/S_abs             pos= 48 br=0.71 AUC=0.392 [0.123,0.905] rho=-0.338 [-0.609,+0.273] null=0.476 p=0.586
+   tau5/S_delta           pos= 48 br=0.71 AUC=0.635 [0.340,0.863] rho=+0.056 [-0.351,+0.522] null=0.493 p=0.448
+   tau5/oracle_O_abs      pos= 48 br=0.71 AUC=0.512 [0.017,0.932] rho=-0.395 [-0.828,+0.203] null=0.640 p=0.793
+   tau10/S_abs            pos= 31 br=0.46 AUC=0.406 [0.132,0.700] rho=-0.338 [-0.609,+0.273] null=0.435 p=0.828
+   tau10/S_delta          pos= 31 br=0.46 AUC=0.473 [0.085,0.771] rho=+0.056 [-0.351,+0.522] null=0.469 p=0.483
+   tau10/oracle_O_abs     pos= 31 br=0.46 AUC=0.759 [0.198,0.934] rho=-0.395 [-0.828,+0.203] null=0.439 p=0.000
+
+0009 ORB-SLAM3 stereo             N=437 rpe_med=0.143 dist_med=9.18 tilt_err_med=0.171 S_med=2.748
+   tau2/S_abs             pos=212 br=0.49 AUC=0.637 [0.463,0.794] rho=-0.236 [-0.536,+0.112] null=0.444 p=0.241
+   tau2/S_delta           pos=212 br=0.49 AUC=0.653 [0.490,0.783] rho=-0.123 [-0.366,+0.103] null=0.465 p=0.101
+   tau2/oracle_O_abs      pos=212 br=0.49 AUC=0.410 [0.227,0.587] rho=-0.070 [-0.412,+0.291] null=0.508 p=0.812
+   tau5/S_abs             pos= 71 br=0.16 AUC=0.667 [0.468,0.843] rho=-0.236 [-0.536,+0.112] null=0.489 p=0.219
+   tau5/S_delta           pos= 71 br=0.16 AUC=0.766 [0.571,0.912] rho=-0.123 [-0.366,+0.103] null=0.485 p=0.000
+   tau5/oracle_O_abs      pos= 71 br=0.16 AUC=0.390 [0.201,0.575] rho=-0.070 [-0.412,+0.291] null=0.494 p=0.910
+   tau10/S_abs            pos= 38 br=0.09 AUC=0.599 [0.335,0.844] rho=-0.236 [-0.536,+0.112] null=0.506 p=0.435
+   tau10/S_delta          pos= 38 br=0.09 AUC=0.695 [0.497,0.844] rho=-0.123 [-0.366,+0.103] null=0.511 p=0.201
+   tau10/oracle_O_abs     pos= 38 br=0.09 AUC=0.369 [0.163,0.580] rho=-0.070 [-0.412,+0.291] null=0.491 p=0.668
+
+0009 Stereo VO                    N=437 rpe_med=0.186 dist_med=9.18 tilt_err_med=1.586 S_med=3.479
+   tau2/S_abs             pos=316 br=0.72 AUC=0.656 [0.519,0.783] rho=-0.425 [-0.642,-0.191] null=0.489 p=0.090
+   tau2/S_delta           pos=316 br=0.72 AUC=0.687 [0.530,0.808] rho=-0.222 [-0.483,-0.006] null=0.490 p=0.038
+   tau2/oracle_O_abs      pos=316 br=0.72 AUC=0.655 [0.522,0.806] rho=-0.253 [-0.553,+0.141] null=0.473 p=0.048
+   tau5/S_abs             pos= 75 br=0.17 AUC=0.707 [0.509,0.871] rho=-0.425 [-0.642,-0.191] null=0.483 p=0.211
+   tau5/S_delta           pos= 75 br=0.17 AUC=0.696 [0.453,0.882] rho=-0.222 [-0.483,-0.006] null=0.484 p=0.045
+   tau5/oracle_O_abs      pos= 75 br=0.17 AUC=0.665 [0.483,0.835] rho=-0.253 [-0.553,+0.141] null=0.497 p=0.013
+   tau10/S_abs            pos= 38 br=0.09 AUC=0.638 [0.396,0.851] rho=-0.425 [-0.642,-0.191] null=0.482 p=0.399
+   tau10/S_delta          pos= 38 br=0.09 AUC=0.672 [0.468,0.827] rho=-0.222 [-0.483,-0.006] null=0.529 p=0.231
+   tau10/oracle_O_abs     pos= 38 br=0.09 AUC=0.711 [0.534,0.872] rho=-0.253 [-0.553,+0.141] null=0.471 p=0.302
+
+0009 KISS-ICP                     N=429 rpe_med=0.128 dist_med=9.32 tilt_err_med=0.278 S_med=2.668
+   tau2/S_abs             pos=190 br=0.44 AUC=0.592 [0.404,0.799] rho=-0.216 [-0.518,+0.219] null=0.459 p=0.292
+   tau2/S_delta           pos=190 br=0.44 AUC=0.596 [0.426,0.746] rho=-0.207 [-0.432,+0.026] null=0.466 p=0.215
+   tau2/oracle_O_abs      pos=190 br=0.44 AUC=0.561 [0.471,0.668] rho=-0.094 [-0.229,+0.137] null=0.482 p=0.241
+   tau5/S_abs             pos= 70 br=0.16 AUC=0.682 [0.481,0.882] rho=-0.216 [-0.518,+0.219] null=0.461 p=0.228
+   tau5/S_delta           pos= 70 br=0.16 AUC=0.701 [0.535,0.854] rho=-0.207 [-0.432,+0.026] null=0.459 p=0.095
+   tau5/oracle_O_abs      pos= 70 br=0.16 AUC=0.644 [0.549,0.753] rho=-0.094 [-0.229,+0.137] null=0.447 p=0.138
+   tau10/S_abs            pos= 51 br=0.12 AUC=0.666 [0.449,0.883] rho=-0.216 [-0.518,+0.219] null=0.442 p=0.344
+   tau10/S_delta          pos= 51 br=0.12 AUC=0.706 [0.528,0.845] rho=-0.207 [-0.432,+0.026] null=0.452 p=0.087
+   tau10/oracle_O_abs     pos= 51 br=0.12 AUC=0.686 [0.593,0.769] rho=-0.094 [-0.229,+0.137] null=0.446 p=0.054
+
+0009 ICP scan2scan                N=429 rpe_med=0.138 dist_med=9.32 tilt_err_med=0.625 S_med=2.573
+   tau2/S_abs             pos=217 br=0.51 AUC=0.581 [0.409,0.727] rho=-0.365 [-0.634,-0.085] null=0.509 p=0.185
+   tau2/S_delta           pos=217 br=0.51 AUC=0.626 [0.484,0.736] rho=-0.295 [-0.513,-0.068] null=0.480 p=0.115
+   tau2/oracle_O_abs      pos=217 br=0.51 AUC=0.576 [0.386,0.738] rho=-0.655 [-0.770,-0.398] null=0.466 p=0.254
+   tau5/S_abs             pos= 64 br=0.15 AUC=0.621 [0.392,0.852] rho=-0.365 [-0.634,-0.085] null=0.440 p=0.354
+   tau5/S_delta           pos= 64 br=0.15 AUC=0.703 [0.523,0.874] rho=-0.295 [-0.513,-0.068] null=0.455 p=0.108
+   tau5/oracle_O_abs      pos= 64 br=0.15 AUC=0.934 [0.879,0.986] rho=-0.655 [-0.770,-0.398] null=0.430 p=0.000
+   tau10/S_abs            pos= 39 br=0.09 AUC=0.516 [0.247,0.827] rho=-0.365 [-0.634,-0.085] null=0.525 p=0.508
+   tau10/S_delta          pos= 39 br=0.09 AUC=0.681 [0.488,0.866] rho=-0.295 [-0.513,-0.068] null=0.495 p=0.254
+   tau10/oracle_O_abs     pos= 39 br=0.09 AUC=0.925 [0.827,0.987] rho=-0.655 [-0.770,-0.398] null=0.472 p=0.000
+
+0009 ICP scan2submap              N=429 rpe_med=0.113 dist_med=9.32 tilt_err_med=0.718 S_med=2.805
+   tau2/S_abs             pos=181 br=0.42 AUC=0.584 [0.368,0.788] rho=-0.212 [-0.541,+0.155] null=0.481 p=0.269
+   tau2/S_delta           pos=181 br=0.42 AUC=0.607 [0.413,0.763] rho=-0.182 [-0.426,+0.075] null=0.467 p=0.228
+   tau2/oracle_O_abs      pos=181 br=0.42 AUC=0.488 [0.261,0.696] rho=-0.541 [-0.712,-0.200] null=0.521 p=0.549
+   tau5/S_abs             pos= 64 br=0.15 AUC=0.580 [0.358,0.824] rho=-0.212 [-0.541,+0.155] null=0.464 p=0.374
+   tau5/S_delta           pos= 64 br=0.15 AUC=0.771 [0.596,0.953] rho=-0.182 [-0.426,+0.075] null=0.456 p=0.033
+   tau5/oracle_O_abs      pos= 64 br=0.15 AUC=0.853 [0.578,0.989] rho=-0.541 [-0.712,-0.200] null=0.483 p=0.000
+   tau10/S_abs            pos= 38 br=0.09 AUC=0.510 [0.207,0.817] rho=-0.212 [-0.541,+0.155] null=0.523 p=0.510
+   tau10/S_delta          pos= 38 br=0.09 AUC=0.699 [0.501,0.856] rho=-0.182 [-0.426,+0.075] null=0.486 p=0.210
+   tau10/oracle_O_abs     pos= 38 br=0.09 AUC=0.991 [0.977,1.000] rho=-0.541 [-0.712,-0.200] null=0.471 p=0.000
+
+0009 KISS-ICP keep10% (stress)    N=429 rpe_med=0.127 dist_med=9.32 tilt_err_med=0.444 S_med=2.788
+   tau2/S_abs             pos=197 br=0.46 AUC=0.594 [0.416,0.793] rho=-0.223 [-0.512,+0.200] null=0.443 p=0.308
+   tau2/S_delta           pos=197 br=0.46 AUC=0.607 [0.439,0.762] rho=-0.207 [-0.435,+0.029] null=0.471 p=0.205
+   tau2/oracle_O_abs      pos=197 br=0.46 AUC=0.489 [0.326,0.669] rho=-0.461 [-0.618,-0.131] null=0.515 p=0.544
+   tau5/S_abs             pos= 76 br=0.18 AUC=0.701 [0.504,0.900] rho=-0.223 [-0.512,+0.200] null=0.473 p=0.223
+   tau5/S_delta           pos= 76 br=0.18 AUC=0.682 [0.503,0.849] rho=-0.207 [-0.435,+0.029] null=0.457 p=0.131
+   tau5/oracle_O_abs      pos= 76 br=0.18 AUC=0.703 [0.546,0.842] rho=-0.461 [-0.618,-0.131] null=0.476 p=0.082
+   tau10/S_abs            pos= 50 br=0.12 AUC=0.676 [0.455,0.911] rho=-0.223 [-0.512,+0.200] null=0.452 p=0.349
+   tau10/S_delta          pos= 50 br=0.12 AUC=0.683 [0.496,0.833] rho=-0.207 [-0.435,+0.029] null=0.455 p=0.133
+   tau10/oracle_O_abs     pos= 50 br=0.12 AUC=0.747 [0.527,0.857] rho=-0.461 [-0.618,-0.131] null=0.503 p=0.092
+
+0009 KISS-ICP keep3% (stress)     N=429 rpe_med=0.130 dist_med=9.32 tilt_err_med=0.719 S_med=2.881
+   tau2/S_abs             pos=197 br=0.46 AUC=0.605 [0.426,0.796] rho=-0.199 [-0.477,+0.209] null=0.439 p=0.300
+   tau2/S_delta           pos=197 br=0.46 AUC=0.602 [0.439,0.749] rho=-0.204 [-0.418,+0.018] null=0.462 p=0.256
+   tau2/oracle_O_abs      pos=197 br=0.46 AUC=0.501 [0.321,0.690] rho=-0.500 [-0.639,-0.165] null=0.520 p=0.546
+   tau5/S_abs             pos= 77 br=0.18 AUC=0.705 [0.511,0.898] rho=-0.199 [-0.477,+0.209] null=0.475 p=0.226
+   tau5/S_delta           pos= 77 br=0.18 AUC=0.684 [0.510,0.858] rho=-0.204 [-0.418,+0.018] null=0.462 p=0.110
+   tau5/oracle_O_abs      pos= 77 br=0.18 AUC=0.728 [0.535,0.882] rho=-0.500 [-0.639,-0.165] null=0.479 p=0.087
+   tau10/S_abs            pos= 51 br=0.12 AUC=0.683 [0.476,0.915] rho=-0.199 [-0.477,+0.209] null=0.455 p=0.349
+   tau10/S_delta          pos= 51 br=0.12 AUC=0.679 [0.488,0.837] rho=-0.204 [-0.418,+0.018] null=0.454 p=0.149
+   tau10/oracle_O_abs     pos= 51 br=0.12 AUC=0.778 [0.455,0.897] rho=-0.500 [-0.639,-0.165] null=0.500 p=0.100
+
+CRITERION: {'rule': 'AUROC CI low > 0.6 and shift p < 0.05 in >= 2 evaluable nominal cells (S_abs, tau 2%)', 'evaluable_cells': 9, 'passing_cells': [], 'verdict': 'NEGATIVE'}

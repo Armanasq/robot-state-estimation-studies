@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>go2_nav_sim</name><version>0.1.0</version>
+  <description>Go2 in a Gazebo arena with Nav2: world, sensors, ground-truth odom, params, video recorder, goal script</description>
+  <maintainer email="a.asgharpoor1993@gmail.com">Arman Asgharpoor</maintainer><license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>champ_bringup</exec_depend><exec_depend>champ_gazebo</exec_depend><exec_depend>go2_config</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend><exec_depend>nav2_simple_commander</exec_depend><exec_depend>rclpy</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
