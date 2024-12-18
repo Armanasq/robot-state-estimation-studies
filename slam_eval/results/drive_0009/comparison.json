@@ -1,0 +1,130 @@
+[
+ {
+  "name": "stereo_VO (LK+PnP, frame-to-frame)",
+  "frames": 447,
+  "gt_path_m": 332.9292144128316,
+  "ATE_rmse_anchored_m": 6.6602495516028375,
+  "ATE_rmse_SE3aligned_m": 1.2859291511671374,
+  "final_drift_m": 10.071970730830078,
+  "final_drift_pct": 3.025258912346711,
+  "RPE1_trans_rmse_m": 0.046088078945631626,
+  "RPE1_trans_pct": 5.5420676402774784,
+  "RPE1_rot_deg_per_m": 0.03975346468283697,
+  "RPE10_trans_rmse_m": 0.22002643888354154,
+  "RPE10_trans_pct": 2.664608873627724,
+  "RPE10_rot_deg_per_m": 0.018156123444087034,
+  "ms_per_frame": 11.792511389357644,
+  "fps": 84.79957890076471,
+  "min_inliers": 264,
+  "median_inliers": 450.5,
+  "lost_frames": 0
+ },
+ {
+  "name": "lidar_ICP_pt2plane (scan2scan)",
+  "frames": 443,
+  "gt_path_m": 332.8961795305298,
+  "ATE_rmse_anchored_m": 3.0953309290461837,
+  "ATE_rmse_SE3aligned_m": 0.7475614942305094,
+  "final_drift_m": 3.5600642456400307,
+  "final_drift_pct": 1.0694217790845923,
+  "RPE1_trans_rmse_m": 0.046066880898927215,
+  "RPE1_trans_pct": 5.433289074638351,
+  "RPE1_rot_deg_per_m": 0.05575224137447061,
+  "RPE10_trans_rmse_m": 0.18027679772881308,
+  "RPE10_trans_pct": 2.111995787871724,
+  "RPE10_rot_deg_per_m": 0.01838536182719943,
+  "ms_per_frame": 131.41567760948692,
+  "fps": 7.609442177603701
+ },
+ {
+  "name": "lidar_ICP_pt2plane (scan2submap)",
+  "frames": 443,
+  "gt_path_m": 332.8961795305298,
+  "ATE_rmse_anchored_m": 3.8126979586612846,
+  "ATE_rmse_SE3aligned_m": 0.3197556047301586,
+  "final_drift_m": 4.8650706818735125,
+  "final_drift_pct": 1.4614378238688492,
+  "RPE1_trans_rmse_m": 0.04414841726255488,
+  "RPE1_trans_pct": 5.1561174408294805,
+  "RPE1_rot_deg_per_m": 0.049090945659965565,
+  "RPE10_trans_rmse_m": 0.167239641993781,
+  "RPE10_trans_pct": 1.89607240104667,
+  "RPE10_rot_deg_per_m": 0.01125517314213116,
+  "ms_per_frame": 169.52501395711843,
+  "fps": 5.898834494436032
+ },
+ {
+  "name": "ORB-SLAM3 stereo (no GUI, no loop closure fired)",
+  "frames": 447,
+  "gt_path_m": 332.9292144128316,
+  "ATE_rmse_anchored_m": 3.905511069303452,
+  "ATE_rmse_SE3aligned_m": 1.0185173881755127,
+  "final_drift_m": 5.253096484670808,
+  "final_drift_pct": 1.5778418526398763,
+  "RPE1_trans_rmse_m": 0.045207619133926326,
+  "RPE1_trans_pct": 5.379123359946337,
+  "RPE1_rot_deg_per_m": 0.04512431312580991,
+  "RPE10_trans_rmse_m": 0.17638419609224718,
+  "RPE10_trans_pct": 2.09607596160542,
+  "RPE10_rot_deg_per_m": 0.009486002659772263,
+  "ms_per_frame": 22.01952,
+  "fps": 45.414250628533225,
+  "n_runs": 5,
+  "run_to_run": {
+   "ATE_rmse_SE3aligned_m": [
+    1.0018699459470015,
+    0.01440801928112898,
+    0.03871762426255454
+   ],
+   "ATE_rmse_anchored_m": [
+    3.8804753714006637,
+    0.09277801780683889,
+    0.25254136532846516
+   ],
+   "final_drift_m": [
+    5.198555262175127,
+    0.14946481650926383,
+    0.4261256579915864
+   ],
+   "RPE10_trans_pct": [
+    2.0680053355726473,
+    0.015211056030362796,
+    0.044975215651408273
+   ]
+  }
+ },
+ {
+  "name": "KISS-ICP (plain)",
+  "frames": 443,
+  "gt_path_m": 332.8961795305298,
+  "ATE_rmse_anchored_m": 3.595726339864031,
+  "ATE_rmse_SE3aligned_m": 0.4103777895537328,
+  "final_drift_m": 4.387143593489464,
+  "final_drift_pct": 1.3178714155495799,
+  "RPE1_trans_rmse_m": 0.0472822999809701,
+  "RPE1_trans_pct": 5.494086027755686,
+  "RPE1_rot_deg_per_m": 0.0590362919478434,
+  "RPE10_trans_rmse_m": 0.1693300810170559,
+  "RPE10_trans_pct": 1.9347560591457873,
+  "RPE10_rot_deg_per_m": 0.013472904504325721,
+  "ms_per_frame": 21.13568438682409,
+  "fps": 47.313348444178914
+ },
+ {
+  "name": "KISS-ICP (kitti)",
+  "frames": 443,
+  "gt_path_m": 332.8961795305298,
+  "ATE_rmse_anchored_m": 2.9042150306145924,
+  "ATE_rmse_SE3aligned_m": 0.6569545301561379,
+  "final_drift_m": 3.0772965517019664,
+  "final_drift_pct": 0.9244012821179728,
+  "RPE1_trans_rmse_m": 0.10199751900886901,
+  "RPE1_trans_pct": 7.286630495055249,
+  "RPE1_rot_deg_per_m": 0.11973501927183786,
+  "RPE10_trans_rmse_m": 0.20049792326094182,
+  "RPE10_trans_pct": 2.1193142905301907,
+  "RPE10_rot_deg_per_m": 0.02284971327549409,
+  "ms_per_frame": 20.862972726236503,
+  "fps": 47.93180785509234
+ }
+]
