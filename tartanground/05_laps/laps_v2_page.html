@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAPS on TartanGround P0000 - interactive</title>
+<style>
+:root{--bg:#0b0e16;--panel:#121725;--line:#262d42;--ink:#eef1f7;--dim:#9aa3b8;--blue:#56b4e9;--orange:#f0824a;--green:#2fd1a0;--pink:#d98bc0;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "DejaVu Sans",system-ui,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}header h1{font-size:17px;margin:0}header span{color:var(--dim);font-size:12.5px}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:10px;padding:10px 16px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+#scene{height:640px}#bar{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+#slider{flex:1;min-width:200px;accent-color:var(--blue)}button,select{background:#1a2133;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+.chk{display:inline-flex;gap:5px;align-items:center;margin-right:10px;font-size:13px;color:#cfd6e6}
+#readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:6px}#readout div{background:#0e1320;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+#readout b{display:block;font-size:16px}#readout small{color:var(--dim)}
+.plot{height:200px;margin-bottom:6px}.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button.on{border-color:var(--blue);color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:600}
+.tag{display:inline-block;border-radius:9px;padding:0 7px;font-size:11px;font-weight:700;color:#0b0e16}.PROVIDED{background:#7bd88f}.DERIVED{background:#7aa7ff}.ESTIMATED{background:#ffd166}.UNAVAILABLE{background:#ff6b5a}
+#side{max-height:640px;overflow:auto}.note{color:var(--dim);font-size:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px -2px 8px}
+</style></head><body>
+<header><h1>LAPS on TartanGround P0000: what does an incremental neural map remember?</h1><span>589 LiDAR scans, GT poses; released LAPS probed by our wrapper; interactive view of the 15-frame snapshots. Not a re-run: all data are cached results.</span></header>
+<main>
+<section>
+ <div class="card"><div id="readout"></div><div id="scene"></div>
+  <div id="bar"><button id="play">play</button><input id="slider" type="range" min="0" max="0" value="0"><b id="flab"></b>
+   <label>run <select id="run"><option value="laps">LAPS (shipped)</option><option value="randret">random retention</option><option value="t50">threshold 50</option></select></label>
+   <label>mesh colour <select id="mode"><option value="err">error vs reference (cm)</option><option value="early">early region (frames 1-100)</option><option value="z">height z</option></select></label></div>
+  <div style="margin-top:6px" id="layers"></div>
+  <div class="note" style="margin-top:4px">Orbit: drag; zoom: wheel; hover a point for exact numbers. Mesh = ~9k-triangle decimation of the snapshot, cropped to 13 m around the trajectory. Pool shows 9k points of the 300k dumped subset of the 0.8-12.4 M pool (LAPS run only). Reference heat = 25k of 2.49 M official reference points, coloured by distance to the current mesh. SDF slices on a 0.3 m grid (not-mapped cells are blank). Slices, pool and lost points exist for the LAPS run only (sampling-off is byte-identical to LAPS; random retention differs only in the pool ranking).</div></div>
+</section>
+<aside class="card" id="side">
+ <div id="p_f" class="plot"></div><div id="p_pers" class="plot"></div><div id="p_pool" class="plot"></div><div id="p_unc" class="plot"></div><div id="p_mem" class="plot"></div>
+ <div class="tabs"><button data-t="prov" class="on">provenance</button><button data-t="def">metric definitions</button><button data-t="notes">findings and caveats</button></div><div id="tab"></div>
+</aside></main>
+<script>/*PLOTLYJS*/</script>
+<script>
+const META=/*META*/;const DEFS=/*DEFS*/;const BLOB="/*BLOB*/";
+const bin=(()=>{const s=atob(BLOB),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u})();
+const TY={int16:Int16Array,uint16:Uint16Array,uint8:Uint8Array,float32:Float32Array,uint32:Uint32Array};
+function arr(k){const m=META[k];if(!m)return null;const n=m[2].reduce((a,b)=>a*b,1);return new TY[m[1]](bin.buffer,m[0],n)}
+const C=META.center,S=META.series,FR=META.frames,DF=META.dump_frames;
+const ERRCS=[[0,'#2ec4e6'],[.2,'#6fdca8'],[.47,'#f6e27a'],[.73,'#f2994a'],[1,'#d9480f']],AGECS=[[0,'#b388ff'],[.33,'#56b4e9'],[.66,'#4cd6a0'],[1,'#ffd166']],SDFCS=[[0,'#d55e00'],[.25,'#7a3a1a'],[.5,'#15181f'],[.75,'#1d4f7a'],[1,'#56b4e9']];
+const COLR={laps:'#56b4e9',randret:'#f0824a',sampoff:'#2fd1a0',t50:'#d98bc0'},NAME={laps:'LAPS (shipped)',randret:'random retention',sampoff:'sampling off',t50:'threshold 50'};
+const path=arr('path');let state={i:0,play:null,layers:{mesh:1,traj:1,robot:1,pool:0,sdfh:0,sdfv:0,ref:0,lost:0}};
+const LAYERS=[['mesh','mesh (ESTIMATED)'],['traj','trajectory (PROVIDED GT)'],['robot','robot'],['pool','replay pool (ESTIMATED)'],['sdfh','SDF slice, horizontal'],['sdfv','SDF slice, vertical'],['ref','reference heat (distance to mesh)'],['lost','lost early points (LAPS, frame 104 to end)']];
+const L=document.getElementById('layers');LAYERS.forEach(([k,t])=>{const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox" ${state.layers[k]?'checked':''}> ${t}`;l.firstChild.onchange=e=>{state.layers[k]=e.target.checked?1:0;draw()};L.appendChild(l)});
+const sl=document.getElementById('slider');sl.max=FR.length-1;
+const dark={paper_bgcolor:'#121725',plot_bgcolor:'#0e1320',font:{color:'#cfd6e6',size:11,family:'DejaVu Sans,sans-serif'}};
+function f32(v,off,i){const o=new Float32Array(v.length/3);return o}
+function meshTrace(run,fr,mode){const k=run+'_'+fr,v=arr(k+'_v'),f=arr(k+'_f'),e=arr(k+'_e'),y=arr(k+'_y'),n=v.length/3,x=new Float32Array(n),yy=new Float32Array(n),z=new Float32Array(n),I=new Float32Array(n);
+ for(let q=0;q<n;q++){x[q]=v[3*q]/200+C[0];yy[q]=v[3*q+1]/200+C[1];z[q]=v[3*q+2]/200+C[2];I[q]=mode==='err'?e[q]/8:mode==='early'?y[q]:z[q]}
+ const nt=f.length/3,i=new Int32Array(nt),j=new Int32Array(nt),kk=new Int32Array(nt);for(let q=0;q<nt;q++){i[q]=f[3*q];j[q]=f[3*q+1];kk[q]=f[3*q+2]}
+ const t={type:'mesh3d',x:x,y:yy,z:z,i:i,j:j,k:kk,intensity:I,flatshading:false,lighting:{ambient:.55,diffuse:.8,specular:.15,roughness:.8},name:'mesh',showscale:true,opacity:1,
+  colorbar:{title:mode==='err'?'error to reference (cm)':mode==='early'?'early region':'z (m)',len:.5,thickness:10,x:1.0,tickfont:{size:10}}};
+ if(mode==='err'){t.colorscale=ERRCS;t.cmin=0;t.cmax=15;t.hovertemplate='error vs official reference: %{intensity:.1f} cm<br>x %{x:.2f} y %{y:.2f} z %{z:.2f} m<extra>'+NAME[run]+', frame '+(fr+1)+'</extra>'}
+ else if(mode==='early'){t.colorscale=[[0,'#3b4255'],[1,'#b388ff']];t.cmin=0;t.cmax=1;t.hovertemplate='%{intensity:.0f} = in the early region (nearest pose among frames 1-100)<extra></extra>'}
+ else{t.colorscale='Viridis';t.hovertemplate='z %{z:.2f} m<extra></extra>'}
+ return t}
+function ptsTrace(k,col,name,size,cs,cmin,cmax,ht,op){const p=arr(k+'_p')||arr(k),n=p.length/3,x=new Float32Array(n),y=new Float32Array(n),z=new Float32Array(n);const cen=k.startsWith('pool')?C:[0,0,0],sc=k.startsWith('pool')?200:100;for(let q=0;q<n;q++){x[q]=p[3*q]/sc+cen[0];y[q]=p[3*q+1]/sc+cen[1];z[q]=p[3*q+2]/sc+cen[2]}
+ return {type:'scatter3d',mode:'markers',x:x,y:y,z:z,name:name,marker:{size:size,color:col,colorscale:cs,cmin:cmin,cmax:cmax,opacity:op,showscale:false},hovertemplate:ht,showlegend:false}}
+function sdfSurf(fr,vert){const dat=arr((vert?'sv_':'sh_')+fr),o=META[(vert?'sv_':'sh_')+fr+'_o'],sp=o[3],shape=META[(vert?'sv_':'sh_')+fr][2],A_=shape[0],B_=shape[1];
+ // dat[a*B+b]: horizontal a=ix,b=iy ; vertical a=along,b=up
+ const sc=[],X=[],Y=[],Z=[];
+ if(!vert){const xs=[],ys=[];for(let a=0;a<A_;a++)xs.push(o[0]+a*sp);for(let b=0;b<B_;b++)ys.push(o[1]+b*sp);for(let b=0;b<B_;b++){const r=[],zr=[];for(let a=0;a<A_;a++){const v=dat[a*B_+b];r.push(v===255?null:(v-127)/254*.6);zr.push(o[2])}sc.push(r);Z.push(zr)}
+  return {type:'surface',x:xs,y:ys,z:Z,surfacecolor:sc,colorscale:SDFCS,cmin:-.3,cmax:.3,showscale:false,opacity:.92,lighting:{ambient:1,diffuse:0,specular:0,roughness:1},name:'SDF horizontal',hovertemplate:'SDF %{surfacecolor:.3f} m<br>x %{x:.1f} y %{y:.1f}<extra>horizontal slice, sensor height</extra>',contours:{x:{show:false},y:{show:false},z:{show:false}}}}
+ for(let b=0;b<B_;b++){const r=[],xr=[],yr=[],zr=[];for(let a=0;a<A_;a++){const v=dat[a*B_+b];r.push(v===255?null:(v-127)/254*.6);xr.push(o[0]+a*sp*o[4]);yr.push(o[1]+a*sp*o[5]);zr.push(o[2]+b*sp)}sc.push(r);X.push(xr);Y.push(yr);Z.push(zr)}
+ return {type:'surface',x:X,y:Y,z:Z,surfacecolor:sc,colorscale:SDFCS,cmin:-.3,cmax:.3,showscale:false,opacity:.92,lighting:{ambient:1,diffuse:0,specular:0,roughness:1},name:'SDF vertical',hovertemplate:'SDF %{surfacecolor:.3f} m<br>z %{z:.1f}<extra>vertical slice along the heading</extra>',contours:{x:{show:false},y:{show:false},z:{show:false}}}}
+let _cam=null;
+function draw(){const i=state.i,fr=FR[i],run=document.getElementById('run').value,mode=document.getElementById('mode').value,tr=[],dfr=Math.min(fr,584);
+ if(state.layers.mesh)tr.push(meshTrace(run,fr,mode));
+ if(state.layers.traj){const n=Math.min(fr+1,path.length/3),x=[],y=[],z=[],c=[];for(let q=0;q<n;q++){x.push(path[3*q]);y.push(path[3*q+1]);z.push(path[3*q+2]);c.push(q)}tr.push({type:'scatter3d',mode:'lines',x:x,y:y,z:z,line:{width:6,color:c,colorscale:AGECS,cmin:0,cmax:588},name:'trajectory',hovertemplate:'GT pose, frame %{line.color:.0f}<extra></extra>',showlegend:false})}
+ if(state.layers.robot){const q=Math.min(fr,path.length/3-1);tr.push({type:'scatter3d',mode:'markers+text',x:[path[3*q]],y:[path[3*q+1]],z:[path[3*q+2]],marker:{size:7,color:'#ffd166',symbol:'diamond'},text:['robot, t = '+(fr/10).toFixed(1)+' s'],textposition:'top center',textfont:{color:'#ffd166',size:11},showlegend:false,hoverinfo:'text'})}
+ if(state.layers.pool)tr.push(ptsTrace('pool_'+dfr,arr('pool_'+dfr+'_a'),'pool',1.6,AGECS,0,588,'inserted at frame %{marker.color:.0f}<extra>replay pool sample (ESTIMATED)</extra>',.55));
+ if(state.layers.sdfh)tr.push(sdfSurf(dfr,false));if(state.layers.sdfv)tr.push(sdfSurf(dfr,true));
+ if(state.layers.ref){const d=arr(run+'_'+fr+'_dr'),p=arr('ref_xyz'),n=d.length,x=new Float32Array(n),y=new Float32Array(n),z=new Float32Array(n),c=new Float32Array(n);for(let q=0;q<n;q++){x[q]=p[3*q]/100;y[q]=p[3*q+1]/100;z[q]=p[3*q+2]/100;c[q]=d[q]/8}
+  tr.push({type:'scatter3d',mode:'markers',x:x,y:y,z:z,marker:{size:1.4,color:c,colorscale:ERRCS,cmin:0,cmax:15,opacity:.65,showscale:false},hovertemplate:'reference point: %{marker.color:.1f} cm from the mesh<extra>PROVIDED reference</extra>',showlegend:false})}
+ if(state.layers.lost){const p=arr('lost_xyz'),n=p.length/3,x=new Float32Array(n),y=new Float32Array(n),z=new Float32Array(n);for(let q=0;q<n;q++){x[q]=p[3*q]/100;y[q]=p[3*q+1]/100;z[q]=p[3*q+2]/100}
+  tr.push({type:'scatter3d',mode:'markers',x:x,y:y,z:z,marker:{size:2.2,color:'#ff5a36',opacity:.9},hovertemplate:'early-region reference point within 10 cm at frame 104 and not at the end (LAPS)<extra></extra>',showlegend:false})}
+ const lay=Object.assign({},dark,{margin:{l:0,r:0,t:0,b:0},uirevision:'keep',showlegend:false,scene:{aspectmode:'data',bgcolor:'#0b0e16',xaxis:{title:'x (m)',gridcolor:'#222a3c',color:'#8f98ad'},yaxis:{title:'y (m)',gridcolor:'#222a3c',color:'#8f98ad'},zaxis:{title:'z (m)',gridcolor:'#222a3c',color:'#8f98ad'},camera:_cam||{eye:{x:-1.3,y:-1.5,z:1.0}}}});
+ Plotly.react('scene',tr,lay,{responsive:true,displaylogo:false,displayModeBar:true}).then(()=>{const g=document.getElementById('scene');if(!g._hooked){g._hooked=1;g.on('plotly_relayout',e=>{if(g.layout&&g.layout.scene&&g.layout.scene.camera)_cam=g.layout.scene.camera})}});
+ readout(run,fr);cursors(fr,dfr)}
+function at(a,fr){const k=a.frame.indexOf(fr);return k<0?null:k}
+function readout(run,fr){const s=S[run],k=at(s,fr),di=DF.indexOf(Math.min(fr,584)),pf=s.pf.indexOf(fr),R=document.getElementById('readout');
+ const cell=(a,b)=>`<div><small>${a}</small><b>${b}</b></div>`;
+ R.innerHTML=cell('frame / time',(fr+1)+' / 589 &nbsp; '+(fr/10).toFixed(1)+' s')+cell('F-score @10 cm',s.F10[k].toFixed(3))+cell('precision / recall @10',s.P10[k].toFixed(3)+' / '+s.R10[k].toFixed(3))+cell('mesh (full snapshot)',(s.tri[k]/1e3).toFixed(0)+' k triangles')+cell('replay pool (LAPS run)',(S.pool_total[di]/1e6).toFixed(2)+' M samples')+cell('early-region persistence @10',pf<0?'(from frame 104)':s.persist[pf].toFixed(1)+' %')+cell('pool above shipped T=980','0.000 %')}
+function cursors(fr,dfr){['p_f','p_pers','p_mem'].forEach(id=>Plotly.relayout(id,{'shapes[0].x0':fr,'shapes[0].x1':fr}));const di=DF.indexOf(dfr);
+ Plotly.react('p_pool',[{type:'bar',x:Array.from({length:589},(_,q)=>q),y:Array.from(arr('pool_hist').subarray(di*589,di*589+589)),marker:{color:Array.from({length:589},(_,q)=>q),colorscale:AGECS,cmin:0,cmax:588},hovertemplate:'inserted at frame %{x}: %{y:,} samples<extra></extra>'}],poolLay(di),{displaylogo:false,responsive:true,displayModeBar:false});
+ const uh=Array.from(arr('unc_hist').subarray(di*41,di*41+41)),E=META.unc_edges;Plotly.react('p_unc',[{type:'bar',x:E.slice(0,-1).map((e,q)=>Math.sqrt(Math.max(e,.02)*E[q+1])),y:uh,marker:{color:'#8aa0c8'},hovertemplate:'score ~%{x:.2f}: %{y:,} samples (of 300 k dumped)<extra></extra>'}],uncLay(di),{displaylogo:false,responsive:true,displayModeBar:false})}
+function poolLay(di){return Object.assign({},dark,{margin:{l:46,r:8,t:26,b:34},title:{text:'replay pool composition now: '+(S.pool_total[di]/1e6).toFixed(2)+' M samples, '+(100*S.pool_stats.frac_pool_from_first100[di]).toFixed(1)+' % from frames 1-100',font:{size:11}},xaxis:{title:'frame at which the sample entered',gridcolor:'#222a3c'},yaxis:{title:'samples',gridcolor:'#222a3c'},shapes:[{type:'rect',x0:0,x1:100,y0:0,y1:1,yref:'paper',fillcolor:'#ffffff',opacity:.08,line:{width:0}}],bargap:0})}
+function uncLay(di){return Object.assign({},dark,{margin:{l:46,r:8,t:26,b:34},title:{text:'uncertainty score of the pool (log bins): max 100, shipped threshold 980',font:{size:11}},xaxis:{type:'log',title:'score',range:[-1.6,3.2],gridcolor:'#222a3c'},yaxis:{type:'log',title:'samples',gridcolor:'#222a3c'},bargap:0,
+  shapes:[{type:'line',x0:100,x1:100,y0:0,y1:1,yref:'paper',line:{color:'#fff',width:1.5,dash:'dot'}},{type:'line',x0:980,x1:980,y0:0,y1:1,yref:'paper',line:{color:'#ff6b5a',width:3}},{type:'line',x0:50,x1:50,y0:0,y1:1,yref:'paper',line:{color:'#d98bc0',width:1.5,dash:'dash'}}],
+  annotations:[{x:Math.log10(980),y:.9,xref:'x',yref:'paper',text:'shipped T=980: 0 samples',showarrow:false,xanchor:'right',font:{color:'#ff6b5a',size:10}},{x:Math.log10(100),y:.7,xref:'x',yref:'paper',text:'ceiling 100',showarrow:false,xanchor:'right',font:{color:'#fff',size:10}},{x:Math.log10(50),y:.5,xref:'x',yref:'paper',text:'T=50 (extra run): '+(100*S.pool_stats.frac_unc_above_50[di]).toFixed(1)+' %',showarrow:false,xanchor:'right',font:{color:'#d98bc0',size:10}}]})}
+function cur(){return [{type:'line',x0:0,x1:0,y0:0,y1:1,yref:'paper',line:{color:'#ffd166',width:2}}]}
+function initPlots(){const mk=(arrKeys,y,names)=>0;
+ const tf=[];['laps','randret','sampoff','t50'].forEach(r=>tf.push({x:S[r].frame,y:S[r].F10,name:'F@10 '+NAME[r],mode:'lines',line:{color:COLR[r],width:r==='laps'?3:1.6,dash:r==='sampoff'?'dot':'solid'},hovertemplate:'frame %{x}: F@10 %{y:.3f}<extra>'+NAME[r]+'</extra>'}));
+ tf.push({x:S.laps.frame,y:S.laps.P10,name:'LAPS precision',mode:'lines',line:{color:'#7aa7ff',width:1,dash:'dash'}});tf.push({x:S.laps.frame,y:S.laps.R10,name:'LAPS recall',mode:'lines',line:{color:'#ffb347',width:1,dash:'dash'}});
+ Plotly.newPlot('p_f',tf,Object.assign({},dark,{margin:{l:44,r:8,t:26,b:32},title:{text:'F-score, precision, recall @10 cm vs the official reference',font:{size:11}},xaxis:{title:'frame',gridcolor:'#222a3c'},yaxis:{range:[0,1],gridcolor:'#222a3c'},legend:{orientation:'h',y:-.28,font:{size:9}},shapes:cur()}),{displaylogo:false,responsive:true,displayModeBar:false});
+ const tp=['laps','randret','sampoff','t50'].map(r=>({x:S[r].pf,y:S[r].persist,mode:'lines',name:NAME[r],line:{color:COLR[r],width:r==='laps'?3:1.6,dash:r==='sampoff'?'dot':'solid'},hovertemplate:'frame %{x}: persistence %{y:.1f} %<extra>'+NAME[r]+'</extra>'}));
+ Plotly.newPlot('p_pers',tp,Object.assign({},dark,{margin:{l:44,r:8,t:26,b:32},title:{text:'early-region persistence @10 cm (share still within 10 cm vs frame 104)',font:{size:11}},xaxis:{title:'frame',gridcolor:'#222a3c'},yaxis:{range:[88,100.5],title:'%',gridcolor:'#222a3c'},showlegend:false,shapes:cur()}),{displaylogo:false,responsive:true,displayModeBar:false});
+ const m=S.mem;Plotly.newPlot('p_mem',[{x:m.frame,y:m.laps,name:'sampling on (LAPS)',mode:'lines',line:{color:COLR.laps,width:2.4},hovertemplate:'frame %{x}: %{y:.2f} GiB<extra>sampling on</extra>'},{x:m.frame,y:m.sampoff,name:'sampling off',mode:'lines',line:{color:COLR.sampoff,width:2.4},hovertemplate:'frame %{x}: %{y:.2f} GiB<extra>sampling off</extra>'}],
+  Object.assign({},dark,{margin:{l:44,r:8,t:26,b:32},title:{text:'GPU memory allocated (GiB): the dead sampling branch costs memory, meshes identical',font:{size:11}},xaxis:{title:'frame',gridcolor:'#222a3c'},yaxis:{title:'GiB',gridcolor:'#222a3c'},legend:{orientation:'h',y:-.3,font:{size:9}},shapes:cur()}),{displaylogo:false,responsive:true,displayModeBar:false});
+ Plotly.newPlot('p_pool',[],poolLay(0),{displaylogo:false,displayModeBar:false});Plotly.newPlot('p_unc',[],uncLay(0),{displaylogo:false,displayModeBar:false})}
+const TABS={prov:()=>`<table><tr><th>item</th><th>status</th><th>note</th></tr>
+<tr><td>LiDAR scans (589, 16 rings)</td><td><span class="tag PROVIDED">PROVIDED</span></td><td>measured 16 elevation rings</td></tr>
+<tr><td>poses (trajectory tube)</td><td><span class="tag PROVIDED">PROVIDED</span></td><td>ground truth, no noise: only the mapping error is measured</td></tr>
+<tr><td>reference geometry</td><td><span class="tag PROVIDED">PROVIDED</span></td><td>official global RGB cloud, 2,489,582 points within 12 m</td></tr>
+<tr><td>12 m region, age bins, early region (nearest pose &lt; frame 100)</td><td><span class="tag DERIVED">DERIVED</span></td><td>computed here from provided data</td></tr>
+<tr><td>SDF network, meshes, replay pool contents</td><td><span class="tag ESTIMATED">ESTIMATED</span></td><td>LAPS internals; pool = random 300k subset of up to 12.4 M</td></tr>
+<tr><td>uncertainty scores</td><td><span class="tag ESTIMATED">ESTIMATED</span></td><td>not exported by LAPS: our wrapper evaluates the repo's score on pool voxels</td></tr>
+<tr><td>mesh error colour, reference heat, persistence, lost points</td><td><span class="tag DERIVED">DERIVED</span></td><td>distances to the official reference; 10 cm threshold</td></tr>
+<tr><td>uncertainty from LAPS natively, GT uncertainty</td><td><span class="tag UNAVAILABLE">UNAVAILABLE</span></td><td>not provided by the method or the data</td></tr>
+<tr><td>display downsampling</td><td><span class="tag DERIVED">DERIVED</span></td><td>mesh ~9k triangles (snapshot 60-100k), pool 9k of 300k, reference 25k of 2.49M, SDF slice every 3rd cell (0.3 m)</td></tr></table>`,
+ def:()=>`<table><tr><th>metric</th><th>definition</th></tr>`+DEFS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`</table>`,
+ notes:()=>`<div class="note" style="font-size:13px;color:#dfe4ee"><p><b>1.</b> Uncertainty-driven sampling is dead code as shipped: the score is at most 100, the test uses 980. Sampling off gives 40/40 byte-identical meshes (see the log-histogram).</p><p><b>2.</b> Reliability retention vs random: F@10 cm ${META.final.fscore_10cm.toFixed(3)} vs 0.665; LAPS seed range 0.650-0.680. Early-region persistence difference +1.08 points, 95 % CI [-1.65, +4.04]: not distinguishable.</p><p><b>3.</b> Threshold 50 (our extra run): F@10 0.687 / 0.765 / 0.679 over three seeds, itself spread 0.086.</p><p><b>4.</b> Final LAPS: precision ${META.final.precision_10cm.toFixed(3)}, recall ${META.final.recall_10cm.toFixed(3)}, accuracy median ${(100*META.final.accuracy_median_m).toFixed(1)} cm.</p><p class="note">One sequence (589 scans, 111 m), single seed for ablation arms. Catastrophic forgetting may not occur here. Not opened in a browser by the author (no display): structure checked by script.</p></div>`};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('tab').innerHTML=TABS[b.dataset.t]()});
+document.getElementById('tab').innerHTML=TABS.prov();
+sl.oninput=()=>{state.i=+sl.value;label();draw()};document.getElementById('run').onchange=draw;document.getElementById('mode').onchange=draw;
+function label(){document.getElementById('flab').textContent='frame '+(FR[state.i]+1)}
+document.getElementById('play').onclick=e=>{if(state.play){clearInterval(state.play);state.play=null;e.target.textContent='play'}else{e.target.textContent='pause';state.play=setInterval(()=>{state.i=(state.i+1)%FR.length;sl.value=state.i;label();draw()},700)}};
+initPlots();state.i=FR.length-1;
+(function(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('layers')){const on=h.get('layers').split(',');Object.keys(state.layers).forEach(k=>state.layers[k]=on.includes(k)?1:0);document.querySelectorAll('#layers input').forEach((c,q)=>c.checked=!!state.layers[LAYERS[q][0]])}
+ if(h.get('i'))state.i=Math.min(FR.length-1,+h.get('i'));if(h.get('mode'))document.getElementById('mode').value=h.get('mode');if(h.get('run'))document.getElementById('run').value=h.get('run')})();
+if(location.hash.includes('i='))null;sl.value=state.i;label();draw();
+</script></body></html>

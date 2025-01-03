@@ -1,0 +1,20 @@
+column,definition
+accuracy_mean_m / _median_m,mean / median over recon points of the distance to the nearest OFFICIAL reference point; recon points restricted to <= 12 m (3D) of any GT trajectory position
+completeness_mean_m / _median_m,"same, reference -> nearest recon point. 'whole' (no suffix) = all 2,489,582 reference points of the observable region; '_viewed' = reference points visible in a mapped keyframe (project with GT pose, |depth - z| < 0.15 m, z <= 12 m)"
+"precision_{3,5,10}cm",fraction of recon points within the threshold of the reference
+"recall_{3,5,10}cm[_viewed]",fraction of reference points (whole / viewed) within the threshold of a recon point
+"f1_{3,5,10}cm[_viewed]",2PR/(P+R) with the matching recall
+chamfer_l1_m[_viewed],"0.5 * (mean accuracy + mean completeness) in metres (L1 distance, not squared)"
+ate_anchored_m / ate_se3_m / ate_sim3_m,RMSE of the pose source vs GT camera centres of the mapped keyframes: first pose anchored / best SE(3) / best Sim(3). The map is scored after the Sim(3) alignment of the pose-source world to GT (fit on camera centres + axis points)
+"sim3_scale, path_ratio",scale of the Sim(3) fit; estimated / GT path length
+"rot_err_{median,mean}_deg",angle of GT^T est rotation per keyframe in the raw (unaligned) world: ~0 for GT inputs
+depth_absrel_mean,"mean over keyframes of mean |pred - gt| / gt after ScaRF's frame scale; pixels with GT in (0.3, 100) m (sky / far field > 100 m masked); DA3 504x504 vs GT resized (nearest) to 504"
+depth_absrel_raw_mean,same without the frame scale (raw DA3 output after DA3's own pose-scale alignment)
+depth_absrel_medaligned_mean,per-frame median-scale-aligned AbsRel (scale-free structure error)
+"depth_rmse_mean_m, depth_delta125_mean","RMSE in metres; fraction of pixels with max(pred/gt, gt/pred) < 1.25"
+depth_absrel_near12_mean,AbsRel restricted to GT <= 12 m (the evaluated region)
+"submap_scale_{min,max,std}",per-submap scale ScaRF applies about the anchor camera centre (verified |after - (c + s (before - c))| < 1.2e-5 m)
+"submap_med_err_{before,after}_m",median distance to the reference of the (every 8th) submap points before / after the submap scale step
+"run_time_s, peak_gpu_*_mib, t_*_s",from run_stats.json of the experiment; GPU was shared (flock): wall times are NOT a benchmark. peak_gpu_allocated = torch max_memory_allocated during mapping (model + DA3 + matcher)
+max_abs_diff_vs_experiment_csv,"max |this recomputation - runs/scarf_slam/metrics_all.csv| over f1_5cm, f1_5cm_viewed, precision_3cm, recall_10cm, chamfer_l1_m, accuracy_median_m"
+oracle_gt_depth row,"PROVIDED depth back-projected with GT poses every 3rd pixel (<= 12 m): what a perfect-depth cloud scores on this metric (reference discretisation, depth/reference mismatch); not a method"

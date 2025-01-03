@@ -1,0 +1,15 @@
+column,definition
+precision_Xcm / accuracy,"fraction of mesh samples (area-uniform; only samples within 12 m of a trajectory pose, the region the reference exists for) within X cm of the official reference cloud"
+recall_Xcm / completeness,"fraction of reference points (official global cloud within 12 m of the trajectory = observable region, DERIVED subset) within X cm of a mesh sample"
+fscore_Xcm,2PR/(P+R)
+accuracy_mean/median/rmse_m,mesh sample -> reference distance statistics (same sample set as precision)
+completeness_mean/median_m,reference -> mesh distance statistics
+chamfer_l1_m,0.5 (accuracy_mean + completeness_mean)
+proxy_fscore_10cm,"legacy score against the depth-derived proxy GT (front camera region only); kept for continuity, not used for conclusions"
+persist10_final,"forgetting metric: of the early-region reference points (nearest pose index < 100) that were within 10 cm of the mesh at the snapshot after frame 100 (frame 104), the fraction still within 10 cm at the final mesh"
+forgetting10_final / _max,1 - persist10 at the final mesh / at its worst snapshot
+avg_forgetting_bins / max_forgetting_bin,"continual-learning forgetting over 10 trajectory-age bins: max over later snapshots of bin recall@10cm minus final recall@10cm, averaged / maximised over bins"
+early_recall10_t0 / _final,recall@10 cm of the early region at frame 104 / final (net change = forgetting minus later improvement)
+"mapping_wall_s, mean_frame_s","per-frame wall time of process_frame + train_frame summed over 589 frames (excludes snapshot meshing); the GPU was shared with other jobs, so ABSOLUTE times are upper bounds and cross-run time differences are NOT attributable to the method"
+peak_gpu_alloc_MB / end_gpu_alloc_MB,torch.cuda max_memory_allocated over the run / memory_allocated after the last frame (excludes the CUDA context)
+seed,random_seed of the run (42 = main runs; seeds 1 and 2 = repeat runs without snapshots)

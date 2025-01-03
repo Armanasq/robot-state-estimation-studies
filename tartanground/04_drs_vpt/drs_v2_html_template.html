@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRS-VPT on TartanGround: interactive</title>
+<style>
+:root{--bg:#0d111c;--panel:#141a2a;--ink:#e8ecf5;--dim:#9aa6c2;--line:#2a3350;--gt:#ffffff;--t:#E69F00;--l0:#F0E442;--l1:#56B4E9;--f:#009E73}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "DejaVu Sans",system-ui,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line)}h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:var(--dim)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:10px;padding:10px 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+.tabs button{background:#1c2540;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px;margin-right:4px;cursor:pointer}.tabs button.on{background:#2f4a86}
+.pane{display:none}.pane.on{display:block}
+#ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}#ctl label{white-space:nowrap}#slider{flex:1;min-width:260px}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top}
+.tag{display:inline-block;border-radius:9px;padding:0 7px;font-size:11px;font-weight:700;border:1px solid}
+.PROVIDED{color:#9cc8ff;border-color:#6aa8ff}.DERIVED{color:#cfb4ff;border-color:#b48cff}.ESTIMATED{color:#ffc766;border-color:#ffaa3c}.UNAVAILABLE{color:#aab;border-color:#889}
+#atlas{display:grid;grid-template-columns:repeat(25,1fr);gap:2px}#atlas img{width:100%;display:block;border:3px solid;cursor:pointer;border-radius:3px}#atlas img.sel{outline:2px solid #fff}
+small,.dim{color:var(--dim)}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+@media(max-width:1000px){#app{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>DRS-VPT zero-shot image &harr; LiDAR registration on TartanGround P0000 (HQWesternSaloon): interactive results</h1>
+<p>Fu &amp; Fallon, arXiv 2609.12557. 295 image/scan pairs (every 2nd frame), paper protocol: scan randomly moved (&plusmn;10 m, any yaw), no pose prior. One trajectory, one environment: indicative, not generalisable. Display: scan randomly downsampled to &le;2500 points per frame; 320 px images; poses and errors are the logged values (no interpolation in this file).</p></header>
+<div id="app">
+<div>
+ <div class="card"><div class="tabs"><button class="on" data-p="p3d">Registration scene (3D)</button><button data-p="ppath">Path map (3D)</button><button data-p="pspace">Error space (3D)</button><button data-p="pland">Recall landscape (3D)</button><button data-p="patlas">Atlas (295)</button></div>
+ <div id="ctl">
+  <button id="play">play</button><input id="slider" type="range" min="0" max="294" value="88"><b id="flabel"></b>
+  <label><input type="checkbox" id="L_scan" checked> scan</label><label><input type="checkbox" id="L_gt" checked> ground truth</label>
+  <label><input type="checkbox" id="L_t" checked> transformer</label><label><input type="checkbox" id="L_0"> L0</label><label><input type="checkbox" id="L_1"> L1</label><label><input type="checkbox" id="L_f" checked> final (L2)</label>
+  <label><input type="checkbox" id="L_err" checked> error vectors</label>
+  <label>scan colour <select id="colmode"><option value="depth">depth</option><option value="conf">model confidence</option><option value="agree">depth agreement (final pose)</option></select></label>
+ </div>
+ <div id="p3d" class="pane on"><div id="scene" style="height:560px"></div></div>
+ <div id="ppath" class="pane"><div id="pathplot" style="height:560px"></div><small>trajectory in the PROVIDED pose frame (ENU, z up); markers = evaluated frames coloured by outcome; large ring = current frame. Grey cloud = PROVIDED scans placed with PROVIDED poses (display only, downsampled to 7000 pts).</small></div>
+ <div id="pspace" class="pane"><div id="spaceplot" style="height:560px"></div><small>x = log10 camera-centre error, y = log10 rotation error, z = mean point confidence; stage slider morphs all frames; green box = success region (&lt;2 m, &lt;5 deg). Stage: <input type="range" id="stage" min="0" max="3" step="0.01" value="3" style="width:200px"> <span id="stagelab"></span></small></div>
+ <div id="pland" class="pane"><div id="landplot" style="height:560px"></div><small>recall (% of 295 frames with RTE &lt; x and RRE &lt; y) as a surface; blend transformer-only &rarr; full: <input type="range" id="blend" min="0" max="1" step="0.01" value="1" style="width:200px"></small></div>
+ <div id="patlas" class="pane"><div id="atlas"></div><small>each tile = image with the scan projected with the FINAL pose (52 px); border colour = outcome; click to select a frame.</small></div>
+ </div>
+ <div class="card" style="margin-top:10px"><div id="curves" style="height:250px"></div></div>
+</div>
+<div>
+ <div class="card"><div id="imgplot" style="height:400px"></div><small id="imgcap"></small></div>
+ <div class="card" style="margin-top:10px"><b>This frame</b><div id="fstats" class="kv"></div></div>
+ <div class="card" style="margin-top:10px"><div id="scatter" style="height:230px"></div></div>
+ <div class="card" style="margin-top:10px"><b>Provenance</b><table>
+ <tr><td><span class="tag PROVIDED">PROVIDED</span></td><td>RGB image, LiDAR scan (16 rings), rendered depth, segmentation ids, camera poses (simulator)</td></tr>
+ <tr><td><span class="tag DERIVED">DERIVED</span></td><td>ground-truth camera-LiDAR extrinsic [R|0] from the dataset conventions measured in the data audit; validated: LiDAR reprojected on the PROVIDED depth, 88 % of points within 10 cm (median over frames); regimes and failure categories (thresholds fixed in code)</td></tr>
+ <tr><td><span class="tag ESTIMATED">ESTIMATED</span></td><td>transformer pose, align L0/L1/L2 poses, per-point confidence (DRS-VPT). Never used as ground truth.</td></tr>
+ <tr><td><span class="tag UNAVAILABLE">UNAVAILABLE</span></td><td>independent calibration file; repeated-seed runs (one perturbation seed per frame, so no seed variance); other environments</td></tr></table></div>
+ <div class="card" style="margin-top:10px"><b>Metric definitions</b><table>
+ <tr><td>RTE</td><td>camera-centre error (m): |-R<sup>T</sup>t - (-R<sub>g</sub><sup>T</sup>t<sub>g</sub>)|</td></tr>
+ <tr><td>RRE</td><td>rotation geodesic angle (deg) between estimate and GT</td></tr>
+ <tr><td>success</td><td>RRE &lt; 5 deg and RTE &lt; 2 m (paper recall); strict: &lt; 1 deg and &lt; 5 cm</td></tr>
+ <tr><td>outcome</td><td>success &lt;0.5 m &amp; &lt;5 deg; degraded 0.5-2 m; translation failure &ge;2 m; rotation failure 5-90 deg; flip &ge;90 deg</td></tr>
+ <tr><td>depth agreement</td><td>fraction of projected scan points (z&gt;1 m) within 10 cm of the PROVIDED rendered depth: GT-independent check</td></tr>
+ <tr><td>regimes</td><td>open field: sky&gt;40 % &amp; ground&gt;40 %; close wall: median depth&lt;2 m, no sky/ground</td></tr></table></div>
+ <div class="card" style="margin-top:10px"><b>Headline (paper protocol, n = 295)</b><div id="head" class="kv"></div></div>
+</div>
+</div>
+<script>/*PLOTLYJS*/</script>
+<script>/*META*/</script>
+<script>/*FRAMES*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const COL={gt:"#ffffff",t:"#E69F00",l0:"#F0E442",l1:"#56B4E9",f:"#009E73",bad:"#D55E00"};
+const N=FRAMES.length; let cur=88, timer=null; const SK=["transformer","L0","L1","final"];
+const AX=(t,extra)=>Object.assign({title:t,gridcolor:"#2a3350",backgroundcolor:"#10162a",showbackground:true,color:"#b8c2dc",zerolinecolor:"#2a3350"},extra||{});
+const dark={paper_bgcolor:"#141a2a",plot_bgcolor:"#141a2a",font:{color:"#e8ecf5",size:11},margin:{l:40,r:10,t:24,b:36}};
+function dec(b,Type){const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Type(u.buffer);}
+const cache={};
+function frame(i){ if(cache[i])return cache[i]; const F=FRAMES[i]; const P=dec(F.P,Int16Array), n=F.n; const o={n,P:new Float32Array(P.length),c:dec(F.c,Uint8Array),aF:dec(F.aF,Uint8Array),aG:dec(F.aG,Uint8Array),T:F.T,img:F.img};
+ for(let j=0;j<P.length;j++)o.P[j]=P[j]/100; cache[i]=o; return o;}
+function camPose(T){ // T: 12 numbers row-major 3x4 (x_cam = R x + t) -> centre and R^T
+ const R=[[T[0],T[1],T[2]],[T[4],T[5],T[6]],[T[8],T[9],T[10]]],t=[T[3],T[7],T[11]];
+ const c=[0,1,2].map(k=>-(R[0][k]*t[0]+R[1][k]*t[1]+R[2][k]*t[2])); return {R,t,c};}
+function camToLid(p,X){ // X in camera coords -> lidar coords: R^T (X - t)
+ const d=[X[0]-p.t[0],X[1]-p.t[1],X[2]-p.t[2]]; return [0,1,2].map(k=>p.R[0][k]*d[0]+p.R[1][k]*d[1]+p.R[2][k]*d[2]);}
+function frustum(T,d){const p=camPose(T);const ap=p.c;const cs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(q=>camToLid(p,[q[0]*d,q[1]*d,d])); const xs=[],ys=[],zs=[];
+ const push=(a,b)=>{xs.push(a[0],b[0],null);ys.push(a[1],b[1],null);zs.push(a[2],b[2],null);};
+ for(let k=0;k<4;k++){push(ap,cs[k]);push(cs[k],cs[(k+1)%4]);} const fw=camToLid(p,[0,0,d*2.2]); push(ap,fw); return {x:xs,y:ys,z:zs,c:ap};}
+function proj(T,P,n){const u=new Float32Array(n),v=new Float32Array(n),z=new Float32Array(n);for(let i=0;i<n;i++){const x=P[3*i],y=P[3*i+1],w=P[3*i+2];
+ const X=T[0]*x+T[1]*y+T[2]*w+T[3],Y=T[4]*x+T[5]*y+T[6]*w+T[7],Z=T[8]*x+T[9]*y+T[10]*w+T[11];z[i]=Z;if(Z>0.3){u[i]=320*X/Z+319.5;v[i]=320*Y/Z+319.5;}else{u[i]=NaN;v[i]=NaN;}}return {u,v,z};}
+function turbo(t){t=Math.max(0,Math.min(1,t));const r=Math.round(255*Math.max(0,Math.min(1,0.13+4.0*t-6*t*t*t+ -0.0)));const g=Math.round(255*Math.max(0,Math.min(1,Math.sin(Math.PI*t)**0.7)));const b=Math.round(255*Math.max(0,Math.min(1,1.0-1.6*t)));return `rgb(${r},${g},${b})`;}
+function infer(t){t=Math.max(0,Math.min(1,t));return `rgb(${Math.round(255*Math.min(1,t*1.6))},${Math.round(255*Math.max(0,Math.min(1,(t-0.35)*1.9)))},${Math.round(255*Math.max(0,Math.min(1,(t-0.75)*3.5+0.1*(1-t))))})`;}
+const mode=i=>META.mode[i], outcol=m=>META.outcol[META.outcomes.indexOf(m)];
+const showL=id=>$(id).checked;
+
+function drawScene(){
+ const F=frame(cur),T=F.T,tr=[]; const n=F.n; const cm=$("colmode").value; let colors=[];
+ for(let i=0;i<n;i++){const d=Math.hypot(F.P[3*i],F.P[3*i+1],F.P[3*i+2]);
+  if(cm==="conf")colors.push(infer(F.c[i]/255)); else if(cm==="agree"){colors.push(F.aF[i]===1?"#009E73":F.aF[i]===0?"#D55E00":"#667");} else colors.push(turbo(1-d/25));}
+ if(showL("L_scan"))tr.push({type:"scatter3d",mode:"markers",x:Array.from(F.P.filter((_,j)=>j%3===0)),y:Array.from(F.P.filter((_,j)=>j%3===1)),z:Array.from(F.P.filter((_,j)=>j%3===2)),marker:{size:1.8,color:colors,opacity:0.9},
+  customdata:Array.from(F.c).map((c,i)=>[(c/255*0.6).toFixed(3),Math.hypot(F.P[3*i],F.P[3*i+1],F.P[3*i+2]).toFixed(1)]),hovertemplate:"x %{x:.2f} y %{y:.2f} z %{z:.2f} m<br>conf %{customdata[0]}<br>range %{customdata[1]} m<extra>scan (PROVIDED)</extra>",name:"scan"});
+ const gtF=frustum(T[4],1.2); const specs=[[4,"L_gt","ground truth (DERIVED)",COL.gt,5],[0,"L_t","transformer (ESTIMATED)",COL.t,4],[1,"L_0","align L0",COL.l0,4],[2,"L_1","align L1",COL.l1,4],[3,"L_f","final L2",COL.f,5]];
+ for(const [k,id,name,col,w] of specs){ if(!showL(id))continue; const fr=frustum(T[k],1.2); tr.push({type:"scatter3d",mode:"lines",x:fr.x,y:fr.y,z:fr.z,line:{color:col,width:w},name:name,hoverinfo:"name"});
+  if(k!==4&&showL("L_err")){const d=Math.hypot(fr.c[0]-gtF.c[0],fr.c[1]-gtF.c[1],fr.c[2]-gtF.c[2]); tr.push({type:"scatter3d",mode:"lines+markers",x:[gtF.c[0],fr.c[0]],y:[gtF.c[1],fr.c[1]],z:[gtF.c[2],fr.c[2]],line:{color:"#D55E00",width:3,dash:"dot"},marker:{size:3,color:col},name:"centre offset "+name,hovertemplate:"centre offset "+d.toFixed(3)+" m<extra>"+name+"</extra>"});}}
+ Plotly.react("scene",tr,{...dark,margin:{l:0,r:0,t:0,b:0},scene:{aspectmode:"data",bgcolor:"#0d111c",xaxis:AX("x right (m)"),yaxis:AX("y forward (m)"),zaxis:AX("z up (m)"),camera:(window.__cam||{eye:{x:1.2,y:-1.6,z:0.9}})},showlegend:true,legend:{orientation:"h",y:1.02},uirevision:"keep"});
+}
+function drawImage(){
+ const F=frame(cur),tr=[]; const specs=[[4,"L_gt","GT",COL.gt,4],[0,"L_t","transformer",COL.t,5],[1,"L_0","L0",COL.l0,5],[2,"L_1","L1",COL.l1,5],[3,"L_f","final",COL.f,5]];
+ for(const [k,id,name,col,s] of specs){ if(!showL(id)||!showL("L_scan"))continue; const p=proj(F.T[k],F.P,F.n); const cm=$("colmode").value; let c=col;
+  if(k===3&&cm==="agree")c=Array.from(F.aF).map(a=>a===1?"#009E73":a===0?"#D55E00":"#667");
+  tr.push({type:"scattergl",mode:"markers",x:Array.from(p.u),y:Array.from(p.v),marker:{size:s,color:c,opacity:k===4?0.9:0.8},name:name,customdata:Array.from(p.z).map(z=>z.toFixed(2)),hovertemplate:name+" u %{x:.0f} v %{y:.0f}<br>depth %{customdata} m<extra></extra>"});}
+ Plotly.react("imgplot",tr,{...dark,margin:{l:0,r:0,t:0,b:0},xaxis:{range:[0,640],visible:false,constrain:"domain"},yaxis:{range:[640,0],visible:false,scaleanchor:"x"},images:[{source:F.img,xref:"x",yref:"y",x:0,y:0,sizex:640,sizey:640,xanchor:"left",yanchor:"top",layer:"below",sizing:"stretch"}],legend:{orientation:"h",y:-0.02,font:{size:10}},showlegend:true});
+ $("imgcap").textContent="image (PROVIDED) with the scan projected using each pose; GT = white; hover = exact pixel and depth";
+}
+function drawCurves(){
+ const x=[...Array(N).keys()],tr=[]; const cols=[COL.t,COL.l0,COL.l1,COL.f];
+ SK.forEach((k,j)=>{tr.push({x,y:META.rte[k],mode:"lines",line:{color:cols[j],width:1.2},name:"RTE "+k,yaxis:"y",hovertemplate:"frame idx %{x}: %{y:.3f} m<extra>RTE "+k+"</extra>"});});
+ SK.forEach((k,j)=>{tr.push({x,y:META.rre[k],mode:"lines",line:{color:cols[j],width:1.2,dash:"dot"},name:"RRE "+k,yaxis:"y2",showlegend:false,hovertemplate:"frame idx %{x}: %{y:.2f} deg<extra>RRE "+k+"</extra>"});});
+ const sh=[{type:"line",xref:"x",x0:cur,x1:cur,yref:"paper",y0:0,y1:1,line:{color:"#fff",width:1.5}}];
+ Plotly.react("curves",tr,{...dark,margin:{l:48,r:48,t:8,b:30},xaxis:{title:"evaluated frame index",gridcolor:"#2a3350"},yaxis:{type:"log",title:"RTE (m, solid)",gridcolor:"#2a3350"},yaxis2:{type:"log",overlaying:"y",side:"right",title:"RRE (deg, dotted)"},shapes:sh,legend:{orientation:"h",y:1.18,font:{size:10}}});
+}
+function moveCursor(){Plotly.relayout("curves",{"shapes[0].x0":cur,"shapes[0].x1":cur});}
+function drawScatter(){
+ const tr=[{x:META.conf,y:META.rte.final,mode:"markers",marker:{size:5,color:META.mode.map(outcol)},text:META.mode.map((m,i)=>"idx "+i+" frame "+META.frame[i]+"<br>"+m),hovertemplate:"%{text}<br>conf %{x:.3f}, RTE %{y:.3f} m<extra></extra>",name:"frames"},{x:[META.conf[cur]],y:[META.rte.final[cur]],mode:"markers",marker:{size:14,color:"rgba(0,0,0,0)",line:{color:"#fff",width:2}},hoverinfo:"skip",name:"current"}];
+ Plotly.react("scatter",tr,{...dark,margin:{l:44,r:8,t:22,b:36},title:{text:"confidence vs final RTE (Spearman -0.64)",font:{size:11}},xaxis:{title:"mean per-point confidence",gridcolor:"#2a3350"},yaxis:{type:"log",title:"final RTE (m)",gridcolor:"#2a3350"},showlegend:false});
+}
+function drawStats(){
+ const i=cur; const kv=[["frame (dataset)",META.frame[i]+"  (index "+i+")"],["outcome",mode(i)],["regime",META.regime[i]]];
+ SK.forEach(k=>kv.push(["RTE / RRE "+k,META.rte[k][i].toFixed(3)+" m / "+META.rre[k][i].toFixed(2)+" deg"]));
+ kv.push(["mean confidence",META.conf[i].toFixed(3)],["depth-consistent: transformer / final / GT",[META.inl_t[i],META.inl_f[i],META.inl_g[i]].map(v=>v<0?"n/a":v.toFixed(2)).join(" / ")],["scene",`median depth ${META.depth[i]} m, sky ${META.sky[i]}, ground ${META.ground[i]}, coverage ${META.cover[i]}`]);
+ $("fstats").innerHTML=kv.map(([a,b])=>`<span class="dim">${a}</span><span>${b}</span>`).join(""); $("flabel").textContent="frame "+META.frame[i]+" ("+(i+1)+"/"+N+")";
+ document.querySelectorAll("#atlas img").forEach((e,j)=>e.classList.toggle("sel",j===i));
+}
+function drawPath(){
+ const pe=META.path_eval,pa=META.path_all; const tr=[{type:"scatter3d",mode:"markers",x:META.wmap.map(p=>p[0]),y:META.wmap.map(p=>p[1]),z:META.wmap.map(p=>p[2]),marker:{size:1,color:"#667"},name:"context scans (PROVIDED, display)",hoverinfo:"skip"},
+ {type:"scatter3d",mode:"lines",x:pa.map(p=>p[0]),y:pa.map(p=>p[1]),z:pa.map(p=>p[2]),line:{color:"#aab",width:2},name:"trajectory",hoverinfo:"skip"},
+ {type:"scatter3d",mode:"markers",x:pe.map(p=>p[0]),y:pe.map(p=>p[1]),z:pe.map(p=>p[2]),marker:{size:3.5,color:META.mode.map(outcol)},text:META.mode.map((m,i)=>"frame "+META.frame[i]+"<br>"+m+"<br>RTE "+META.rte.final[i]+" m, RRE "+META.rre.final[i]+" deg<br>"+META.regime[i]),hovertemplate:"%{text}<extra></extra>",name:"evaluated frames"},
+ {type:"scatter3d",mode:"markers",x:[pe[cur][0]],y:[pe[cur][1]],z:[pe[cur][2]],marker:{size:9,color:"rgba(255,255,255,0.2)",line:{color:"#fff",width:3}},name:"current",hoverinfo:"skip"}];
+ Plotly.react("pathplot",tr,{...dark,margin:{l:0,r:0,t:0,b:0},scene:{aspectmode:"data",bgcolor:"#0d111c",xaxis:AX("east (m)"),yaxis:AX("north (m)"),zaxis:AX("up (m)")},legend:{orientation:"h"},uirevision:"keep"});
+}
+function stageXYZ(u){const i=Math.min(2,Math.floor(u)),s=u-i,a=SK[i],b=SK[i+1];const L=v=>Math.log10(v);
+ return {x:META.rte[a].map((v,j)=>(1-s)*L(v)+s*L(META.rte[b][j])),y:META.rre[a].map((v,j)=>(1-s)*L(v)+s*L(META.rre[b][j])),k:s<0.5?a:b};}
+function drawSpace(){
+ const u=parseFloat($("stage").value),p=stageXYZ(u),k=p.k; const succ=p.x.map((_,j)=>META.rte[k][j]<2&&META.rre[k][j]<5); const rec=(100*succ.filter(Boolean).length/N).toFixed(1);
+ const bx=[-2.5,Math.log10(2),Math.log10(2),-2.5,-2.5],by=[-1.5,-1.5,Math.log10(5),Math.log10(5),-1.5];
+ const tr=[{type:"scatter3d",mode:"markers",x:p.x,y:p.y,z:META.conf,marker:{size:3.2,color:succ.map(s=>s?"#009E73":"#D55E00")},text:META.mode.map((m,i)=>"frame "+META.frame[i]+"<br>"+m),hovertemplate:"%{text}<br>log10 RTE %{x:.2f}, log10 RRE %{y:.2f}, conf %{z:.2f}<extra></extra>",name:"frames"},
+ {type:"scatter3d",mode:"lines",x:bx,y:by,z:bx.map(_=>0),line:{color:"#009E73",width:4},name:"success region (floor)",hoverinfo:"skip"},
+ {type:"scatter3d",mode:"markers",x:[p.x[cur]],y:[p.y[cur]],z:[META.conf[cur]],marker:{size:9,color:"rgba(255,255,255,0.2)",line:{color:"#fff",width:3}},name:"current",hoverinfo:"skip"}];
+ Plotly.react("spaceplot",tr,{...dark,margin:{l:0,r:0,t:0,b:0},scene:{bgcolor:"#0d111c",xaxis:AX("log10 RTE (m)"),yaxis:AX("log10 RRE (deg)"),zaxis:AX("mean confidence")},legend:{orientation:"h"},uirevision:"keep"});
+ $("stagelab").textContent=` stage ${u.toFixed(2)} (0 transformer, 1 L0, 2 L1, 3 final) | recall ${rec} %`;
+}
+function drawLand(){
+ const s=parseFloat($("blend").value),Z=META.Z.transformer.map((r,i)=>r.map((v,j)=>(1-s)*v+s*META.Z.final[i][j]));
+ Plotly.react("landplot",[{type:"surface",x:META.thT,y:META.thR,z:Z,colorscale:"Viridis",cmin:0,cmax:100,colorbar:{title:"recall %"},hovertemplate:"RTE < %{x:.3f} m<br>RRE < %{y:.2f} deg<br>recall %{z:.1f} %<extra></extra>"}],
+ {...dark,margin:{l:0,r:0,t:0,b:0},scene:{bgcolor:"#0d111c",xaxis:AX("RTE threshold (m)",{type:"log"}),yaxis:AX("RRE threshold (deg)",{type:"log"}),zaxis:AX("recall (%)",{range:[0,100]})},uirevision:"keep"});
+}
+function buildAtlas(){const a=$("atlas");META.tiles.forEach((u,i)=>{const im=document.createElement("img");im.src=u;im.style.borderColor=outcol(META.mode[i]);im.title="frame "+META.frame[i]+": "+META.mode[i];im.onclick=()=>{setFrame(i);};a.appendChild(im);});}
+function head(){const S=META.summary;$("head").innerHTML=[["recall <5 deg,<2 m",S.recall_pct.toFixed(1)+" % (transformer only 48.1 %)"],["strict recall",S.recall_5cm_1deg_pct.toFixed(1)+" % (transformer only 0.0 %)"],["median RTE",S.rte_median.toFixed(3)+" m (transformer "+S.coarse_rte_median.toFixed(3)+")"],["median RRE",S.rre_median.toFixed(2)+" deg (transformer "+S.coarse_rre_median.toFixed(2)+")"],["latency",S.ms_encode.toFixed(0)+" ms encode + "+S.ms_localize.toFixed(0)+" ms localise (shared GPU: upper bound)"],["reference","paper: 99.71 % recall on KITTI"]].map(([a,b])=>`<span class="dim">${a}</span><span>${b}</span>`).join("");}
+function setFrame(i,full){cur=Math.max(0,Math.min(N-1,i));$("slider").value=cur;drawScene();drawImage();drawStats();moveCursor();drawScatter();
+ if($("ppath").classList.contains("on"))drawPath(); if($("pspace").classList.contains("on"))drawSpace();}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));
+ if(b.dataset.p==="ppath")drawPath();if(b.dataset.p==="pspace")drawSpace();if(b.dataset.p==="pland")drawLand();});
+$("slider").oninput=e=>setFrame(parseInt(e.target.value));
+["L_scan","L_gt","L_t","L_0","L_1","L_f","L_err","colmode"].forEach(id=>$(id).onchange=()=>{drawScene();drawImage();});
+$("stage").oninput=drawSpace;$("blend").oninput=drawLand;
+$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="play";}else{$("play").textContent="pause";timer=setInterval(()=>setFrame((cur+1)%N),350);}};
+buildAtlas();head();drawCurves();setFrame(cur);
+$("scene").on&&$("scene").on("plotly_relayout",e=>{if(e["scene.camera"])window.__cam=e["scene.camera"];});
+</script></body></html>
