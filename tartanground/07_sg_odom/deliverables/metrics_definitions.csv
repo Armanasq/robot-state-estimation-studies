@@ -1,0 +1,60 @@
+column,definition
+run,run id = runs/sg_odom/out/<run>
+configuration,"P / Q / R / N / D, see evaluation.md section 4"
+gate,"ON = anymal_contact_classifier stability_gate, OFF = state (robot contact flag)"
+classifier,run configuration field (see evaluation.md section 4)
+imu_stream,run configuration field (see evaluation.md section 4)
+force_on_N,"gate 'on' force threshold (N), blank for OFF"
+force_off_N,run configuration field (see evaluation.md section 4)
+native_bias_startup,bias_recalc_at_start true (repo default) or false
+full_contact_init,false = estimator.disable_full_contact_initialization true
+role,run configuration field (see evaluation.md section 4)
+trajectory_rows,rows written by the node to invariant_ekf_trajectory.csv
+status,ok or 'no trajectory logged'
+contact_events,contact packets that produced an update (node metrics)
+contact_measurements,foot measurements used by those updates (node metrics)
+contact_residual_mean_m,mean norm of (predicted foothold in the body frame - kinematic foot measurement) after each update (node metrics)
+contact_residual_rms_m,rms of the same
+contact_residual_max_m,max of the same
+node_cpu_s,utime+stime of the node process over the 129.7 s real-time replay (runs/*/cpu.txt); blank where not recorded
+replay_wall_s,"wall time of the replay (replay-bound, not a speed measure)"
+node_cpu_pct_of_realtime,node_cpu_s / 129.2 s
+frac_samples_any_foot_in_contact,fraction of the 51763 400 Hz samples with at least one foot in the arm's contact set
+frac_samples_all4_in_contact,"same, all four feet"
+mean_feet_in_contact,mean size of the contact set
+duration_s,duration of the evaluated GT span
+gt_path_m,GT path length (10 Hz poses)
+est_path_m,estimated path length at GT times
+path_ratio,est_path / gt_path
+ate_se3_rmse_m,RMSE of position after SE(3) Umeyama alignment on 10 Hz GT (no scale)
+ate_se3_mean_m,mean of the same
+ate_se3_median_m,median
+ate_se3_max_m,max
+ate_se3_final_m,error at the last GT time
+ate_se3_rmse_pct_of_path,100 x ATE rmse / gt_path
+ate_yaw4dof_rmse_m,RMSE after a yaw + translation alignment (gravity observable)
+rpe_1s_trans_rmse_m,RMSE over all windows of | body-frame relative translation (est) - (GT) | for a 1 s window
+rpe_1s_trans_max_m,max of the same
+rpe_1s_rot_rmse_deg,RMSE of the relative rotation error (geodesic) over 1 s
+rpe_5s_trans_rmse_m,"as 1 s, 5 s window"
+rpe_5s_trans_max_m,max
+rpe_5s_rot_rmse_deg,"as 1 s, 5 s window"
+updates_touchdown,updates triggered by a touchdown (trajectory kind touchdown_contact)
+updates_timeout,updates triggered by the 0.1 s timeout (periodic_contact)
+updates_total,sum
+update_rate_hz,updates_total / logged span
+contact_samples,"foot x 400 Hz samples the arm treats as contact (flag != 0 for OFF, gate classified for ON)"
+ref_foot_speed_mean_ms,"mean REFERENCE foot speed over those samples: |R(v_base + w x p + dp/dt)|, provided twist/joints (DERIVED)"
+ref_foot_speed_p95_ms,95th percentile of the same
+moving_contact_pct,% of those samples with reference foot speed > 0.1 m/s
+est_foot_speed_mean_ms,"mean foot speed implied by the arm's own estimated base velocity, |v_est + R_est (w x p + dp/dt)|"
+est_foot_speed_p95_ms,95th percentile
+speed_ratio_est_over_true,mean |v_est| / mean |v_GT| over the logged span
+base_speed_err_rms_ms,rms of | v_est_body - v_GT_body | (m/s)
+touchdowns_measured,open->closed/slipping transitions of the robot flag (all feet)
+touchdowns_accepted,"of those, the gate classifier rises before the next measured release"
+touchdown_acceptance_pct,100 x accepted / measured
+accept_delay_median_ms,delay between the robot's touchdown flag and the gate's acceptance (accepted ones)
+accept_delay_p90_ms,90th percentile of the same
+accept_delay_mean_ms,mean of the same
+frac_flag_contact_samples_rejected_pct,% of robot-flag contact samples (foot x 400 Hz) the gate does not hold in contact

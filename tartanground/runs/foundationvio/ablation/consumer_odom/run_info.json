@@ -1,0 +1,13 @@
+{
+ "name": "consumer_odom",
+ "seq": "P0000_consumer",
+ "use_imu": true,
+ "loop_closure": false,
+ "result_path": "/home/arman/project/slam_paper/tartanground/runs/foundationvio/ablation/consumer_odom/results/P0000_consumer/2026-11-27_12-26-33",
+ "loop_s": 81.38709839199873,
+ "optimize_s": 2.0406177190016024,
+ "total_wall_s": 107.68579476000014,
+ "gpu_peak_alloc_MB": 5854.77392578125,
+ "gpu_peak_reserved_MB": 8984.0,
+ "n_batches": 32
+}

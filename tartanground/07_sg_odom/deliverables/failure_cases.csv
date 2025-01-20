@@ -1,0 +1,5 @@
+case,t,foot,duration_s,detail
+gate_rejects_true_contact,146.10475,LH,0.05000000000001137,"measured stance 50 ms, median foot speed 0.023 m/s, median measured force 301 N: never accepted"
+gate_accepts_slipping_contact,74.63975,LF,0.105,"gate in contact, robot flag = slipping, reference foot speed > 0.1 m/s for 105 ms (peak 0.17 m/s)"
+both_arms_drift,16.92,,5.0,"worst 5 s window for both arms: RPE 5 s gated 0.65 m, ungated 0.80 m (window starts at the logged t)"
+startup_all_feet,16.74975,,3.0,"standing load 97-100 N on RF/LH, repo threshold 110 N; default config logs no trajectory"

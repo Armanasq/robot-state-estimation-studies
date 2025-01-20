@@ -1,0 +1,13 @@
+{
+ "name": "consumer_slam",
+ "seq": "P0000_consumer",
+ "use_imu": true,
+ "loop_closure": true,
+ "result_path": "/home/arman/project/slam_paper/tartanground/runs/foundationvio/ablation/consumer_slam/results/P0000_consumer/2026-11-27_13-02-19",
+ "loop_s": 103.01017533399863,
+ "optimize_s": 3.0404516250055167,
+ "total_wall_s": 142.1734318739982,
+ "gpu_peak_alloc_MB": 6220.40234375,
+ "gpu_peak_reserved_MB": 7222.0,
+ "n_batches": 32
+}
