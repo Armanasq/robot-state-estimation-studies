@@ -1,0 +1,3 @@
+batch,query_img,match_img,t_query,t_match,applied
+30,273,102,54.599998474,20.399999619000003,True
+31,280,100,56.0,20.0,True

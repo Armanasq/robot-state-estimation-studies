@@ -1,0 +1,8 @@
+{
+ "mode": "no_unc_sampling",
+ "frames": 589,
+ "mapping_wall_s": 287.87046337127686,
+ "mean_frame_s": 0.4887444199851899,
+ "peak_mem_alloc_MB": 2681.1982421875,
+ "final_pool": 12413856
+}

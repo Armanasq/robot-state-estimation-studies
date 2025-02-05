@@ -1,0 +1,82 @@
+{
+ "primary": "slam_with_loop_closure",
+ "slam_loop_closure": {
+  "n_frames": 289,
+  "duration_s": 57.599998474,
+  "gt_path_m": 109.01231193840644,
+  "est_path_m": 71.2040689936249,
+  "ate": {
+   "anchored": 5.030790433285157,
+   "se3": 2.9115432956389697,
+   "sim3": 2.6813034743656554,
+   "sim3_scale": 1.1669768234394693,
+   "final_drift": 1.4903570581429104,
+   "path_ratio": 0.6531745609968922
+  },
+  "rpe_delta10": {
+   "trans_rmse": 1.5834524852225158,
+   "rot_mean_deg": 7.766723579434908
+  },
+  "rpe_delta1": {
+   "trans_rmse": 0.19291816988786153,
+   "rot_mean_deg": 1.174054206925564
+  },
+  "rot_err_deg_after_first_pose_anchor_mean": 11.90418135746119,
+  "note": "est = T_world_imu; ate.anchored = first-pose alignment, se3/sim3 = Umeyama on positions; rpe delta in frames at 5 Hz (10 = 2 s)"
+ },
+ "odometry_only": {
+  "n_frames": 289,
+  "duration_s": 57.599998474,
+  "gt_path_m": 109.01231193840644,
+  "est_path_m": 72.72804391797702,
+  "ate": {
+   "anchored": 6.522959757829012,
+   "se3": 3.9298432451294474,
+   "sim3": 3.7359221590641916,
+   "sim3_scale": 1.1943741372248577,
+   "final_drift": 15.864604111447909,
+   "path_ratio": 0.6671544032482262
+  },
+  "rpe_delta10": {
+   "trans_rmse": 1.5870379534319459,
+   "rot_mean_deg": 6.670854733145824
+  },
+  "rpe_delta1": {
+   "trans_rmse": 0.19368300431748633,
+   "rot_mean_deg": 1.1010648872295417
+  },
+  "rot_err_deg_after_first_pose_anchor_mean": 24.71690598354912,
+  "note": "est = T_world_imu; ate.anchored = first-pose alignment, se3/sim3 = Umeyama on positions; rpe delta in frames at 5 Hz (10 = 2 s)"
+ },
+ "odometry_only_accel_smoothed_diagnostic": {
+  "n_frames": 289,
+  "duration_s": 57.599998474,
+  "gt_path_m": 109.01231193840644,
+  "est_path_m": 36.49313451382086,
+  "ate": {
+   "anchored": 9.401865294929067,
+   "se3": 5.712876704647149,
+   "sim3": 3.694786773457634,
+   "sim3_scale": 2.3810404198794575,
+   "final_drift": 16.308602758028183,
+   "path_ratio": 0.3347615866952719
+  },
+  "rpe_delta10": {
+   "trans_rmse": 2.357567850387931,
+   "rot_mean_deg": 7.252987881304765
+  },
+  "rpe_delta1": {
+   "trans_rmse": 0.2778864044498909,
+   "rot_mean_deg": 1.1772789023275854
+  },
+  "rot_err_deg_after_first_pose_anchor_mean": 26.185508441479463,
+  "note": "est = T_world_imu; ate.anchored = first-pose alignment, se3/sim3 = Umeyama on positions; rpe delta in frames at 5 Hz (10 = 2 s)"
+ },
+ "run": {
+  "model": "depth-anything/DA3-LARGE-1.1",
+  "frames": 289,
+  "stride_hz": 5,
+  "gt": "input/P0000/gt_tum_imu.txt",
+  "common": "common/tg_metrics.py"
+ }
+}

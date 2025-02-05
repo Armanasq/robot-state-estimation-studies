@@ -1,0 +1,8 @@
+{
+ "mode": "laps",
+ "frames": 589,
+ "mapping_wall_s": 175.92550086975098,
+ "mean_frame_s": 0.29868506089940744,
+ "peak_mem_alloc_MB": 3008.9306640625,
+ "final_pool": 12410362
+}

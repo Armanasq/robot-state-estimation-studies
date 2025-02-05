@@ -1,0 +1,8 @@
+{
+ "mode": "random_retention",
+ "frames": 589,
+ "mapping_wall_s": 326.0646061897278,
+ "mean_frame_s": 0.5535901633102339,
+ "peak_mem_alloc_MB": 3010.86767578125,
+ "final_pool": 12409435
+}

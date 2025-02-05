@@ -1,0 +1,13 @@
+{
+ "name": "noimu_slam",
+ "seq": "P0000",
+ "use_imu": false,
+ "loop_closure": true,
+ "result_path": "/home/arman/project/slam_paper/tartanground/runs/foundationvio/ablation/noimu_slam/results/P0000/2026-11-27_12-23-31",
+ "loop_s": 87.68465782000567,
+ "optimize_s": 2.431558904994745,
+ "total_wall_s": 119.67372919699847,
+ "gpu_peak_alloc_MB": 6222.2109375,
+ "gpu_peak_reserved_MB": 9342.0,
+ "n_batches": 32
+}

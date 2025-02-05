@@ -1,0 +1,13 @@
+{
+ "name": "slam",
+ "seq": "P0000",
+ "use_imu": true,
+ "loop_closure": true,
+ "result_path": "/home/arman/project/slam_paper/tartanground/runs/foundationvio/ablation/slam/results/P0000/2026-11-27_11-58-30",
+ "loop_s": 82.60356305500318,
+ "optimize_s": 2.359015587993781,
+ "total_wall_s": 107.46080967799935,
+ "gpu_peak_alloc_MB": 6222.2109375,
+ "gpu_peak_reserved_MB": 9342.0,
+ "n_batches": 32
+}
