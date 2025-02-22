@@ -1,0 +1,77 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 016e743..62ee283 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -14,14 +14,14 @@ set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -march=native")
+ 
+ # Check C++11 or C++0x support
+ include(CheckCXXCompilerFlag)
+-CHECK_CXX_COMPILER_FLAG("-std=c++11" COMPILER_SUPPORTS_CXX11)
+-CHECK_CXX_COMPILER_FLAG("-std=c++0x" COMPILER_SUPPORTS_CXX0X)
++CHECK_CXX_COMPILER_FLAG("-std=c++17" COMPILER_SUPPORTS_CXX11)
++CHECK_CXX_COMPILER_FLAG("-std=c++17" COMPILER_SUPPORTS_CXX0X)
+ if(COMPILER_SUPPORTS_CXX11)
+-   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
++   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+    add_definitions(-DCOMPILEDWITHC11)
+    message(STATUS "Using flag -std=c++11.")
+ elseif(COMPILER_SUPPORTS_CXX0X)
+-   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x")
++   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+    add_definitions(-DCOMPILEDWITHC0X)
+    message(STATUS "Using flag -std=c++0x.")
+ else()
+diff --git a/Examples/Stereo/stereo_kitti.cc b/Examples/Stereo/stereo_kitti.cc
+index fdc8ef0..73e1256 100644
+--- a/Examples/Stereo/stereo_kitti.cc
++++ b/Examples/Stereo/stereo_kitti.cc
+@@ -48,7 +48,7 @@ int main(int argc, char **argv)
+     const int nImages = vstrImageLeft.size();
+ 
+     // Create SLAM system. It initializes all system threads and gets ready to process frames.
+-    ORB_SLAM3::System SLAM(argv[1],argv[2],ORB_SLAM3::System::STEREO,true);
++    ORB_SLAM3::System SLAM(argv[1],argv[2],ORB_SLAM3::System::STEREO,false);
+     float imageScale = SLAM.GetImageScale();
+ 
+     // Vector for tracking time statistics
+diff --git a/include/LoopClosing.h b/include/LoopClosing.h
+index c9ccb26..7b6bfe0 100644
+--- a/include/LoopClosing.h
++++ b/include/LoopClosing.h
+@@ -223,7 +223,7 @@ protected:
+     bool mbFixScale;
+ 
+ 
+-    bool mnFullBAIdx;
++    int mnFullBAIdx;
+ 
+ 
+ 
+diff --git a/include/Settings.h b/include/Settings.h
+index beab7de..281c5e9 100644
+--- a/include/Settings.h
++++ b/include/Settings.h
+@@ -162,8 +162,8 @@ namespace ORB_SLAM3 {
+         /*
+          * Visual stuff
+          */
+-        GeometricCamera* calibration1_, *calibration2_;   //Camera calibration
+-        GeometricCamera* originalCalib1_, *originalCalib2_;
++        GeometricCamera* calibration1_ = nullptr, *calibration2_ = nullptr;   //Camera calibration
++        GeometricCamera* originalCalib1_ = nullptr, *originalCalib2_ = nullptr;
+         std::vector<float> vPinHoleDistorsion1_, vPinHoleDistorsion2_;
+ 
+         cv::Size originalImSize_, newImSize_;
+diff --git a/src/Settings.cc b/src/Settings.cc
+index 93a50be..2e78970 100644
+--- a/src/Settings.cc
++++ b/src/Settings.cc
+@@ -559,7 +559,7 @@ namespace ORB_SLAM3 {
+                 output << "Kannala-Brandt";
+             }
+             output << "" << ": [";
+-            for(size_t i = 0; i < settings.originalCalib2_->size(); i++){
++            for(size_t i = 0; settings.originalCalib2_ && i < settings.originalCalib2_->size(); i++){
+                 output << " " << settings.originalCalib2_->getParameter(i);
+             }
+             output << " ]" << endl;

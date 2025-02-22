@@ -1,0 +1,1228 @@
+{
+ "joint_names": [
+  "LF_HAA",
+  "LF_HFE",
+  "LF_KFE",
+  "RF_HAA",
+  "RF_HFE",
+  "RF_KFE",
+  "LH_HAA",
+  "LH_HFE",
+  "LH_KFE",
+  "RH_HAA",
+  "RH_HFE",
+  "RH_KFE"
+ ],
+ "contact_names": [
+  "LF_FOOT",
+  "RF_FOOT",
+  "LH_FOOT",
+  "RH_FOOT"
+ ],
+ "tf_static": {
+  "base_ned": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9999999999991198,
+    0.0,
+    0.0,
+    1.3267948966775328e-06
+   ]
+  },
+  "world_ned": {
+   "parent": "map",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9999999999991198,
+    0.0,
+    0.0,
+    1.3267948966775328e-06
+   ]
+  },
+  "LF_thigh_fixed": {
+   "parent": "LF_HFE_drive",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LF_hip_fixed": {
+   "parent": "LF_HIP",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LF_HFE_drive": {
+   "parent": "LF_THIGH",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LF_HFE_output": {
+   "parent": "LF_hip_fixed",
+   "t": [
+    0.069,
+    0.006,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LF_shank_fixed": {
+   "parent": "LF_SHANK",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LF_FOOT": {
+   "parent": "LF_shank_fixed",
+   "t": [
+    0.1,
+    0.02225,
+    -0.39246
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LF_KFE_drive": {
+   "parent": "LF_thigh_fixed",
+   "t": [
+    0.0,
+    0.1805,
+    -0.285
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LH_thigh_fixed": {
+   "parent": "LH_HFE_drive",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LH_hip_fixed": {
+   "parent": "LH_HIP",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    -6.123233995736766e-17
+   ]
+  },
+  "LH_HFE_drive": {
+   "parent": "LH_THIGH",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LH_HFE_output": {
+   "parent": "LH_hip_fixed",
+   "t": [
+    -0.069,
+    0.006,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LH_shank_fixed": {
+   "parent": "LH_SHANK",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LH_FOOT": {
+   "parent": "LH_shank_fixed",
+   "t": [
+    -0.1,
+    0.02225,
+    -0.39246
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LH_KFE_drive": {
+   "parent": "LH_thigh_fixed",
+   "t": [
+    0.0,
+    0.1805,
+    -0.285
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RF_thigh_fixed": {
+   "parent": "RF_HFE_drive",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RF_hip_fixed": {
+   "parent": "RF_HIP",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RF_HFE_drive": {
+   "parent": "RF_THIGH",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RF_HFE_output": {
+   "parent": "RF_hip_fixed",
+   "t": [
+    0.069,
+    -0.006,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RF_shank_fixed": {
+   "parent": "RF_SHANK",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RF_FOOT": {
+   "parent": "RF_shank_fixed",
+   "t": [
+    0.1,
+    -0.02225,
+    -0.39246
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RF_KFE_drive": {
+   "parent": "RF_thigh_fixed",
+   "t": [
+    0.0,
+    -0.1805,
+    -0.285
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RH_thigh_fixed": {
+   "parent": "RH_HFE_drive",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RH_hip_fixed": {
+   "parent": "RH_HIP",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    -6.123233995736766e-17
+   ]
+  },
+  "RH_HFE_drive": {
+   "parent": "RH_THIGH",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RH_HFE_output": {
+   "parent": "RH_hip_fixed",
+   "t": [
+    -0.069,
+    -0.006,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RH_shank_fixed": {
+   "parent": "RH_SHANK",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "RH_FOOT": {
+   "parent": "RH_shank_fixed",
+   "t": [
+    -0.1,
+    -0.02225,
+    -0.39246
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RH_KFE_drive": {
+   "parent": "RH_thigh_fixed",
+   "t": [
+    0.0,
+    -0.1805,
+    -0.285
+   ],
+   "q": [
+    0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "LF_HAA_drive": {
+   "parent": "base",
+   "t": [
+    0.304,
+    0.109,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "LH_HAA_drive": {
+   "parent": "base",
+   "t": [
+    -0.304,
+    0.109,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    -6.123233995736766e-17
+   ]
+  },
+  "RF_HAA_drive": {
+   "parent": "base",
+   "t": [
+    0.304,
+    -0.109,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "RH_HAA_drive": {
+   "parent": "base",
+   "t": [
+    -0.304,
+    -0.109,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    -6.123233995736766e-17
+   ]
+  },
+  "battery": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "bottom_shell": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "face_front": {
+   "parent": "base",
+   "t": [
+    0.4087,
+    0.0,
+    0.0205
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "face_rear": {
+   "parent": "base",
+   "t": [
+    -0.4087,
+    0.0,
+    0.0205
+   ],
+   "q": [
+    0.0,
+    0.0,
+    1.0,
+    6.123233995736766e-17
+   ]
+  },
+  "face_shell_front": {
+   "parent": "face_front",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "face_shell_rear": {
+   "parent": "face_rear",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "hatch_shell": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "hbc_receiver": {
+   "parent": "base",
+   "t": [
+    -0.0435,
+    0.0,
+    0.144
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "base_inertia": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "body_top": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.144
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_left_camera": {
+   "parent": "base",
+   "t": [
+    -0.025,
+    0.0923,
+    0.0123
+   ],
+   "q": [
+    -0.25340440728340036,
+    0.25340440728340047,
+    0.6601410503592006,
+    0.6601410503592007
+   ]
+  },
+  "depth_camera_right_camera": {
+   "parent": "base",
+   "t": [
+    0.025,
+    -0.0923,
+    0.0123
+   ],
+   "q": [
+    0.25340440728340036,
+    0.25340440728340047,
+    -0.6601410503592006,
+    0.6601410503592007
+   ]
+  },
+  "docking_socket": {
+   "parent": "base",
+   "t": [
+    0.26132,
+    0.0,
+    -0.06205
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "lidar_parent": {
+   "parent": "base",
+   "t": [
+    -0.31,
+    0.0,
+    0.1585
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "top_shell": {
+   "parent": "base",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_front_lower_depth_optical_frame": {
+   "parent": "depth_camera_front_lower_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_front_lower_depth_frame": {
+   "parent": "depth_camera_front_lower_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_front_lower_camera_parent": {
+   "parent": "depth_camera_front_lower_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ]
+  },
+  "depth_camera_front_upper_depth_optical_frame": {
+   "parent": "depth_camera_front_upper_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_front_upper_depth_frame": {
+   "parent": "depth_camera_front_upper_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_front_upper_camera_parent": {
+   "parent": "depth_camera_front_upper_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ]
+  },
+  "depth_camera_left_depth_optical_frame": {
+   "parent": "depth_camera_left_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_left_depth_frame": {
+   "parent": "depth_camera_left_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_left_camera_parent": {
+   "parent": "depth_camera_left_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_rear_lower_depth_optical_frame": {
+   "parent": "depth_camera_rear_lower_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_rear_lower_depth_frame": {
+   "parent": "depth_camera_rear_lower_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_rear_lower_camera_parent": {
+   "parent": "depth_camera_rear_lower_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ]
+  },
+  "depth_camera_rear_upper_depth_optical_frame": {
+   "parent": "depth_camera_rear_upper_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_rear_upper_depth_frame": {
+   "parent": "depth_camera_rear_upper_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_rear_upper_camera_parent": {
+   "parent": "depth_camera_rear_upper_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    1.0,
+    0.0,
+    0.0,
+    6.123233995736766e-17
+   ]
+  },
+  "depth_camera_right_depth_optical_frame": {
+   "parent": "depth_camera_right_depth_frame",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "depth_camera_right_depth_frame": {
+   "parent": "depth_camera_right_camera_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_right_camera_parent": {
+   "parent": "depth_camera_right_camera",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_front_lower_camera": {
+   "parent": "face_front",
+   "t": [
+    -0.04028,
+    -0.025,
+    -0.08051
+   ],
+   "q": [
+    0.0,
+    0.49999999999999994,
+    0.0,
+    0.8660254037844387
+   ]
+  },
+  "depth_camera_front_upper_camera": {
+   "parent": "face_front",
+   "t": [
+    -0.00993,
+    -0.025,
+    -0.04096
+   ],
+   "q": [
+    0.0,
+    0.1305261922200516,
+    0.0,
+    0.9914448613738103
+   ]
+  },
+  "wide_angle_camera_front_camera": {
+   "parent": "face_front",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "depth_camera_rear_lower_camera": {
+   "parent": "face_rear",
+   "t": [
+    -0.04028,
+    -0.025,
+    -0.08051
+   ],
+   "q": [
+    0.0,
+    0.49999999999999994,
+    0.0,
+    0.8660254037844387
+   ]
+  },
+  "depth_camera_rear_upper_camera": {
+   "parent": "face_rear",
+   "t": [
+    -0.00993,
+    -0.025,
+    -0.04096
+   ],
+   "q": [
+    0.0,
+    0.1305261922200516,
+    0.0,
+    0.9914448613738103
+   ]
+  },
+  "wide_angle_camera_rear_camera": {
+   "parent": "face_rear",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "imu_link": {
+   "parent": "base",
+   "t": [
+    -0.25565,
+    0.00255,
+    0.07672
+   ],
+   "q": [
+    6.123233995736766e-17,
+    1.0,
+    6.123233995736766e-17,
+    3.749399456654644e-33
+   ]
+  },
+  "lidar": {
+   "parent": "lidar_parent",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.7071067811865475,
+    0.7071067811865476
+   ]
+  },
+  "wide_angle_camera_front_camera_parent": {
+   "parent": "wide_angle_camera_front_camera",
+   "t": [
+    -0.00421,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "wide_angle_camera_rear_camera_parent": {
+   "parent": "wide_angle_camera_rear_camera",
+   "t": [
+    -0.00421,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.5,
+    -0.4999999999999999,
+    0.5,
+    -0.5000000000000001
+   ]
+  },
+  "Downtown": {
+   "parent": "map",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9999999999991198,
+    0.0,
+    0.0,
+    1.3267948966775328e-06
+   ]
+  },
+  "Downtown__link": {
+   "parent": "Downtown",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Downtown__link__visual__visual": {
+   "parent": "Downtown__link",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Downtown__link__collision__collision": {
+   "parent": "Downtown__link",
+   "t": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "tf_dynamic_pairs": [
+  [
+   "LF_HAA_drive",
+   "LF_HIP"
+  ],
+  [
+   "LF_HFE_output",
+   "LF_THIGH"
+  ],
+  [
+   "LF_KFE_drive",
+   "LF_SHANK"
+  ],
+  [
+   "LH_HAA_drive",
+   "LH_HIP"
+  ],
+  [
+   "LH_HFE_output",
+   "LH_THIGH"
+  ],
+  [
+   "LH_KFE_drive",
+   "LH_SHANK"
+  ],
+  [
+   "RF_HAA_drive",
+   "RF_HIP"
+  ],
+  [
+   "RF_HFE_output",
+   "RF_THIGH"
+  ],
+  [
+   "RF_KFE_drive",
+   "RF_SHANK"
+  ],
+  [
+   "RH_HAA_drive",
+   "RH_HIP"
+  ],
+  [
+   "RH_HFE_output",
+   "RH_THIGH"
+  ],
+  [
+   "RH_KFE_drive",
+   "RH_SHANK"
+  ],
+  [
+   "odom",
+   "base"
+  ],
+  [
+   "odom",
+   "feetcenter"
+  ],
+  [
+   "odom",
+   "footprint"
+  ],
+  [
+   "odom",
+   "map"
+  ],
+  [
+   "odom",
+   "point_cloud_odom"
+  ]
+ ]
+}

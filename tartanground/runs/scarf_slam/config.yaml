@@ -1,0 +1,35 @@
+# TartanGround P0000 copy of config/scarf_slam/indoor_ori_offline.yaml: pinhole 640x640, GT poses (file mode), adaptive max_distance.
+model_name: da
+torch_compile: false
+torch_compile_mode: default
+
+use_slam: false
+is_mono: false
+trajectory: gt
+slam_trajectory_topic: null
+slam_final_trajectory_topic: /insta/poses_gt
+slam_odometry_topic: null
+slam_image_topic: /insta/cam0/image_raw/compressed
+image_pose_timestamp_tolerance_sec: 0.005
+
+frame_scale_opt: true
+submap_scale_opt: true
+point_cloud_fusion: true
+
+select_kf_on_time: true
+sec_skip: 0.32
+
+kf_distance: 0.2
+kf_distance_large: 0.2     # use 1.0 if data contains large open spaces (outdoor)
+kf_angle_deg: 10
+max_distance: 0            # adaptive (outdoor TartanGround; indoor default 5 m would discard most of the scene)
+num_ref_poses_per_batch: 6
+num_ref_poses_per_submap: 6
+overlap_ref_views: 1
+
+publish_ros2_pointcloud: false
+publish_ros2_path: false
+publish_ros2_images: false
+
+pinhole_intrinsics: [320.0, 320.0, 319.5, 319.5]
+pinhole_resolution: [640, 640]
