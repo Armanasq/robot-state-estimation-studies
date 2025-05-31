@@ -38,6 +38,8 @@ pre-registered ROS 2 study of fault detection for OpenVINS on EuRoC.
 | <img src="portfolio/01_drsvpt_uncertainty/figs/fig2_cloudconf_vs_error.png" width="260"><br>DRS-VPT confidence vs error | <img src="portfolio/02_spires_cc01_gt/figs/residual_cdf.png" width="260"><br>Spires GT residuals | <img src="portfolio/03_imu_tilt_check/figs/imu_tilt_vs_oxts.png" width="260"><br>IMU tilt vs OXTS |
 
 ## Videos
+**Watch in the browser:** [armanasq.github.io/robot-state-estimation-studies](https://armanasq.github.io/robot-state-estimation-studies/) (8 selected cinematic renders and demos, 1080p).
+
 Short H.264 re-encodes of the full-length renders (click to play or download):
 
 | video | size |
