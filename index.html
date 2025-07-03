@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot state-estimation studies: videos</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  section { margin: 28px 0; }
+  h2 { font-size: 1.1rem; margin: 0 0 .3rem; }
+  p { margin: .2rem 0 .6rem; }
+  video { width: 100%; height: auto; background: #000; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Robot state-estimation studies: videos</h1>
+<p>Arman Asgharpoor Golroudbari. Code, numbers and limitations: <a href="https://github.com/Armanasq/robot-state-estimation-studies">github.com/Armanasq/robot-state-estimation-studies</a>.</p>
+
+<section id="sg-odom-vs-ground-truth"><h2>SG-ODOM contact gating vs ground truth (simulated ANYmal, 143 m)</h2>
+<p>Trusting a foot only once its ground force settles cuts position error from 1.95 m to 0.42 m.</p>
+<video controls preload="metadata" src="media/preview/sg_odom_vs_ground_truth.mp4"></video></section>
+
+<section id="sg-odom-demo"><h2>SG-ODOM: legged proprioceptive odometry, gate on and off</h2>
+<video controls preload="metadata" src="media/preview/sg_odom_demo.mp4"></video></section>
+
+<section id="go2-navigation"><h2>Unitree Go2 navigation in ROS 2 / Gazebo (CHAMP gait, AMCL, Nav2)</h2>
+<p>Walks to the goal through a cluttered arena; 0.30 m final error, no recovery manoeuvres.</p>
+<video controls preload="metadata" src="media/preview/go2_navigation.mp4"></video></section>
+
+<section id="kitti-odometry"><h2>KITTI drive 0009 (333 m): own stereo VO and LiDAR odometry vs KISS-ICP and ORB-SLAM3</h2>
+<p>Own scan-to-map LiDAR odometry: 0.32 m trajectory error, against 0.41 m (KISS-ICP) and 1.02 m (ORB-SLAM3 stereo).</p>
+<video controls preload="metadata" src="media/preview/kitti_odometry_comparison.mp4"></video></section>
+
+<section id="drs-vpt"><h2>DRS-VPT: camera-to-LiDAR localisation without a pose prior</h2>
+<video controls preload="metadata" src="media/preview/drs_vpt_localiser_demo.mp4"></video></section>
+
+<section id="foundationvio"><h2>FoundationVIO: monocular visual-inertial odometry with a foundation depth model</h2>
+<video controls preload="metadata" src="media/preview/foundationvio_demo.mp4"></video></section>
+
+<section id="scarf-slam"><h2>ScaRF-SLAM: dense mapping with learned depth</h2>
+<video controls preload="metadata" src="media/preview/scarf_slam_demo.mp4"></video></section>
+
+<section id="laps"><h2>LAPS: incremental neural LiDAR mapping</h2>
+<video controls preload="metadata" src="media/preview/laps_mapping_demo.mp4"></video></section>
+</body>
+</html>
