@@ -30,6 +30,17 @@ pre-registered ROS 2 study of fault detection for OpenVINS on EuRoC.
 | IMU tilt as a drift flag | Does an IMU-only tilt estimate flag odometry drift on a car? | KITTI raw, 5 estimators | **negative** (0/9 evaluable cells): vehicle acceleration corrupts the reference (pitch RMSE 4.59 deg on 0009) | done; pre-registered | [`portfolio/03_imu_tilt_check`](portfolio/03_imu_tilt_check/REPORT.md) |
 | Go2 navigation (ROS 2) | Can a Unitree Go2 (CHAMP gait) navigate A -> B with Nav2 + AMCL in Gazebo? | Gazebo Classic simulation | succeeded in 54.5 s sim time, 0 recoveries, 0.30 m final error; odometry from simulator ground truth (leg odometry unusable without foot contacts) | done; simulation | [`go2_sim`](go2_sim/README.md) |
 
+## Reproducing a study
+
+The repository is a collection of evaluations rather than a single estimator or a common leaderboard. Start with the study-specific report and its preregistration where present. Use [THIRD_PARTY.md](THIRD_PARTY.md) to identify upstream commits and patches, then follow the adapter's run notes and data preparation instructions. Record input hashes, model revisions, environment, seed, coordinate conventions and the exact command.
+
+- [TartanGround test bed](tartanground/README.md): data layout, measured sensor conventions, per-method reports and test suite. Its IMU is derived from ground truth; this matters when interpreting learned inertial fusion.
+- [KITTI odometry](slam_eval/README.md): evaluation adapters and trajectory alignment. Report coverage as well as error; failed or missing poses cannot be treated as zero error.
+- [Short studies](portfolio/README.md): saved per-item results, figures and experiment-specific commands. The preregistered and exploratory findings have distinct evidential status.
+- [Historical Go2 simulation](go2_sim/README.md): the original navigation demonstration uses simulator-derived odometry. The later [go2-nav-sim project](https://github.com/Armanasq/go2-nav-sim) evaluates a sensor-based odometry pipeline with ground truth used for AMCL initialization and scoring. Do not combine the two demonstrations as repetitions of one configuration.
+
+The TartanGround suite is executed from its own directory with `python3 -m pytest`. Its markers distinguish contract, geometry, IMU, baseline and GPU tests; several require external data, model dependencies or recorded runs. A documentation-only review is not a successful rerun. Use the original per-study environments instead of installing all upstream research stacks into one environment.
+
 ## Figures
 | | | |
 |---|---|---|
