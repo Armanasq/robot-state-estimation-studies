@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it and identify the exact revision used."
+title: "Robot state-estimation studies: independent evaluations of odometry, VIO and mapping methods"
+type: software
+authors:
+  - family-names: "Asgharpoor Golroudbari"
+    given-names: "Arman"
+    orcid: "https://orcid.org/0000-0001-6271-4533"
+repository-code: "https://github.com/Armanasq/robot-state-estimation-studies"
+url: "https://github.com/Armanasq/robot-state-estimation-studies"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "Robot state-estimation studies: independent evaluations of odometry, VIO and mapping methods"
+  authors:
+    - family-names: "Asgharpoor Golroudbari"
+      given-names: "Arman"
+      orcid: "https://orcid.org/0000-0001-6271-4533"
+  year: 2026
+  url: "https://github.com/Armanasq/robot-state-estimation-studies"

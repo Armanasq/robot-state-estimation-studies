@@ -74,14 +74,25 @@ third_party_patches/   local patches to upstream code (see THIRD_PARTY.md)
 ```
 Datasets, third-party source, environments, raw point clouds/meshes and full-resolution videos are not included.
 
-## Licence and citation
+## Licence
 Own code: MIT (see [`LICENSE`](LICENSE)); upstream projects keep their own licences ([`THIRD_PARTY.md`](THIRD_PARTY.md)).
+
+## Author and maintainer
+
+**Arman Asgharpoor Golroudbari**
+
+[ORCID](https://orcid.org/0000-0001-6271-4533) · [Google Scholar](https://scholar.google.com/citations?user=IlAgF9UAAAAJ) · [Academic website](https://armanasq.github.io/) · [GitHub](https://github.com/Armanasq) · [Academic email](mailto:A.Asgharpoor@ut.ac.ir)
+
+## Citation
+
+Cite the independent evaluation at the revision used, and cite the individual upstream estimators and datasets documented in [THIRD_PARTY.md](THIRD_PARTY.md). Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @misc{asgharpoor2026robotsestudies,
-  author       = {Asgharpoor, Arman},
-  title        = {Robot state-estimation studies: independent evaluations of odometry, VIO and mapping methods},
-  year         = {2026},
-  howpublished = {\url{https://github.com/Armanasq/robot-state-estimation-studies}}
+  author = {Asgharpoor Golroudbari, Arman},
+  title = {{Robot state-estimation studies: independent evaluations of odometry, VIO and mapping methods}},
+  year = {2026},
+  url = {https://github.com/Armanasq/robot-state-estimation-studies},
+  note = {Research repository; specify the revision used}
 }
 ```
